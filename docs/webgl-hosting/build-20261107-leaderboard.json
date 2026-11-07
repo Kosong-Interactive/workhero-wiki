@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-07",
+  "feature": "Leaderboard identity, spacing and outlined YOU pill",
+  "gameCommit": "cf16938b10b835e659915bf5ee2f46dbea273202",
+  "builtFromWorkingTree": true,
+  "unrelatedLocalEditsPreserved": true,
+  "webgl": {
+    "status": "completed",
+    "result": "Succeeded",
+    "platform": "WebGL",
+    "totalErrors": 0,
+    "totalWarnings": 4,
+    "buildTimeMs": 171323.195,
+    "totalSizeBytes": 36229465,
+    "outputPath": "/Users/pasa/Projects/KosongInteractive/_build/workhero-html",
+    "subtarget": "ASTC"
+  },
+  "htmlVerification": {
+    "output": "/Users/pasa/Projects/KosongInteractive/_build/workhero-html",
+    "updated": [],
+    "indexBytes": 5817,
+    "indexSha256": "c380b58806b23658e03594c495d0f00f80d40679e66466d10b224dba2c717609",
+    "templateSha256": "9817a54df00039bcf9341e989987cb65110e68daf9f694ad57386bb7257dbe12",
+    "runtimeGuardSha256": "106dc58ccec0549f6e6fead9c29ae837e7c5f577a5dca1014a1a0c5973f265ff",
+    "inputFontAtLeast16px": true,
+    "dynamicKeyboardGuard": true,
+    "runtimeGuardBundled": true,
+    "viewportGuard": true,
+    "inlineAndLoaderSyntax": "passed",
+    "inlineScriptCount": 2,
+    "files": {
+      "Build/workhero-html.data.unityweb": {
+        "bytes": 25506136,
+        "sha256": "18d0ba8aa76570ae9eada526e05eafc947ac6eed8bcf45d54f5ed19da2ca5fcf"
+      },
+      "Build/workhero-html.framework.js.unityweb": {
+        "bytes": 81658,
+        "sha256": "9abadeb4e59e351661cb995a37bbe61aee595225da6cc014c04b23fa53d6c43c"
+      },
+      "Build/workhero-html.loader.js": {
+        "bytes": 117894,
+        "sha256": "6027bec89353f2051ba54cd82802fc09491315af18bda5b1c64c514a56af3d8b"
+      },
+      "Build/workhero-html.wasm.unityweb": {
+        "bytes": 10041873,
+        "sha256": "fb25118abd6abaa2d3abf861a647194de852069eed0781bcf71279ce280d2a86"
+      }
+    },
+    "physicalIPhoneVerified": false
+  },
+  "wikiTests": "passed: game-data checks and 32 bilingual route renders",
+  "wikiProductionBuild": "passed",
+  "exactWikiCopy": true,
+  "files": {
+    "Build/workhero-html.data.unityweb": {
+      "bytes": 25506136,
+      "sha256": "18d0ba8aa76570ae9eada526e05eafc947ac6eed8bcf45d54f5ed19da2ca5fcf"
+    },
+    "Build/workhero-html.framework.js.unityweb": {
+      "bytes": 81658,
+      "sha256": "9abadeb4e59e351661cb995a37bbe61aee595225da6cc014c04b23fa53d6c43c"
+    },
+    "Build/workhero-html.loader.js": {
+      "bytes": 117894,
+      "sha256": "6027bec89353f2051ba54cd82802fc09491315af18bda5b1c64c514a56af3d8b"
+    },
+    "Build/workhero-html.wasm.unityweb": {
+      "bytes": 10041873,
+      "sha256": "fb25118abd6abaa2d3abf861a647194de852069eed0781bcf71279ce280d2a86"
+    },
+    "ProjectVersion.txt": {
+      "bytes": 85,
+      "sha256": "ccbded48add235cebc157983154aaa49ed9035f56398fcb5e2b41bae3ebd2b66"
+    },
+    "TemplateData/apple-touch-icon.png": {
+      "bytes": 54409,
+      "sha256": "c7ff0bf0978151e82e37105f8d4540fdddef9e069dd9c1b94ff34fdfd5cdb92f"
+    },
+    "TemplateData/icon-192.png": {
+      "bytes": 60770,
+      "sha256": "ab9be828e167d7c16ab1d26338d16f4c2cefbb0e08a1f2607b00691e97375b4d"
+    },
+    "TemplateData/icon-512.png": {
+      "bytes": 346749,
+      "sha256": "adf18268e9c46db5c1e0a30bc0668f948a70439fb4e44b6fd724384b9eca15f1"
+    },
+    "TemplateData/watermark.png": {
+      "bytes": 13418,
+      "sha256": "35232c4a82843dc1803dedad6b01243c4b490d862892acf894a6ffb3291aa767"
+    },
+    "index.html": {
+      "bytes": 5817,
+      "sha256": "c380b58806b23658e03594c495d0f00f80d40679e66466d10b224dba2c717609"
+    },
+    "manifest.json": {
+      "bytes": 741,
+      "sha256": "740ea94b6c828068504eccaacdf76bd22cf90dc4b61b0ce9000c303464bb657c"
+    }
+  },
+  "manifestUnchanged": true,
+  "browserSmoke": {
+    "actualUnityStartup": true,
+    "createProfileVisible": true,
+    "loadingOverlayDismissed": true,
+    "profileCreated": false
+  },
+  "temporaryServerStopped": true,
+  "physicalDeviceTested": false,
+  "buildNote": "Pipeline BuildCommand omits BuildPlayerOptions.subtarget and switches to Generic. Native build explicitly sets subtarget ASTC; the earlier Generic output was replaced before wiki sync."
+}
