@@ -22,7 +22,7 @@ try {
   assert.deepEqual([r.demoFameCap, r.demoSkillCap], [10, 5])
   assert.equal(wiki.props.length, 248, 'one entry per Shop listing')
   assert.equal(new Set(wiki.props.map(p => p.id)).size, wiki.props.length)
-  assert.equal(wiki.props.filter(p => p.demoLocked).length, 143, '97 picks and everything over 10 Fame')
+  assert.equal(wiki.props.filter(p => p.demoLocked).length, 142, '96 picks and everything over 10 Fame')
   assert.ok(wiki.props.filter(p => p.fame > 10).every(p => p.demoLocked), 'over the Fame cap is locked in the demo')
   assert.equal(wiki.jobs.length, 30)
   assert.ok(wiki.jobs.every(j => j.demoLocked === j.requiredLevel > 5))

@@ -528,7 +528,7 @@
             "productivity": 0,
             "colours": 6,
             "starter": false,
-            "demoLocked": true,
+            "demoLocked": false,
             "icon": "/icons/im/prop-acc-stand-1.png"
         },
         {
