@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ANDROID_APK_URL, GAME_PLAYABLE, PLAY_URL } from '../config'
+import { GAME_PLAYABLE, PLAY_URL } from '../config'
 import { useLang } from '../i18n'
 
 export default function Play() {
@@ -19,18 +19,15 @@ export default function Play() {
           : <button className="play-btn" type="button" disabled>{tr('Under development', 'Dalam pengembangan')}</button>}
         <small className="muted">{tr('Play inside this website.', 'Main langsung di website ini.')}</small>
       </section>
-      <section className="shop-card play-platform" aria-labelledby="android-title">
+      <section className="shop-card play-platform" aria-labelledby="steam-title">
         <div className="platform-symbol" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="8" y="2" width="16" height="28" rx="4" /><path d="M13 6h6M16 12v9M12 17l4 4 4-4M14 26h4" /></svg>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="26" height="16" rx="3" /><path d="M12 27h8M16 22v5" /><circle cx="20" cy="14" r="3" /><path d="M17.5 15.5L9 19" /></svg>
         </div>
-        <span className="badge">Android · APK</span>
-        <h2 id="android-title">{tr('Play on Android', 'Main di Android')}</h2>
-        <p>{ANDROID_APK_URL
-          ? tr('Download the Android APK and take WorkHero with you.', 'Download APK Android dan main WorkHero di ponselmu.')
-          : tr('The Android APK download will be available here soon.', 'Link download APK Android akan tersedia di sini. Nantikan segera!')}</p>
-        {ANDROID_APK_URL ? <a className="play-btn" href={ANDROID_APK_URL} target="_blank" rel="noopener noreferrer">{tr('Download APK', 'Unduh APK')} <span aria-hidden="true">↓</span></a>
-          : <button className="play-btn" type="button" disabled aria-describedby="android-download-note">{tr('Download APK', 'Unduh APK')}</button>}
-        <small id="android-download-note" className="muted">{ANDROID_APK_URL ? tr('Opens the APK download folder in a new tab.', 'Membuka folder download APK di tab baru.') : tr('Coming soon', 'Segera hadir')}</small>
+        <span className="badge">PC · Steam</span>
+        <h2 id="steam-title">{tr('Coming to Steam', 'Segera di Steam')}</h2>
+        <p>{tr('The full game is headed for Steam on PC.', 'Game lengkapnya akan hadir di Steam untuk PC.')}</p>
+        <button className="play-btn" type="button" disabled aria-describedby="steam-note">Steam</button>
+        <small id="steam-note" className="muted">{tr('Coming soon', 'Segera hadir')}</small>
       </section>
     </div>
   </>

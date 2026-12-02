@@ -2,8 +2,8 @@
 
 React + Vite reference for **WorkHero: Idle Management** (rewritten 2026-12-02; the Idle RPG wiki is gone and its old links redirect). English and Indonesian:
 how to play (the loop, Energy, Mood, Productivity, time, saves, keys, the demo), Learn, Projects, Shop & Build (every Shop item), Missions & Achievements, and
-Coworkers (not built yet). Both Play buttons navigate to `/play`, where players choose Unity WebGL or Android. The WebGL card opens `/play/webgl` inside this site;
-availability follows `GAME_PLAYABLE` in `src/config.ts`. The Android card opens the Google Drive folder configured in `ANDROID_APK_URL` in a new tab.
+Coworkers (not built yet). Both Play buttons navigate to `/play`, where players play in the browser (Unity WebGL) or see that the game is coming to Steam. The WebGL card opens `/play/webgl` inside this site;
+availability follows `GAME_PLAYABLE` in `src/config.ts`. There is no Android download any more (user, 2026-12-02: the target is Steam).
 
 - `npm run dev` — start the wiki.
 - **Data:** `src/data/idle-management.json` and the icons under `public/icons/im/` are written by the game itself: in the Unity Editor of the sibling `../Workhero`
@@ -26,7 +26,7 @@ Routes are real paths (`/offices`), so the host must serve `index.html` for unkn
 
 ## Hosted WebGL
 
-`/play/webgl` is a dedicated player page without wiki navigation, a header, footer or floating Back control. Its iframe loads `public/workhero-html/index.html` on this origin. The Android download is available from the Google Drive link on `/play`.
+`/play/webgl` is a dedicated player page without wiki navigation, a header, footer or floating Back control. Its iframe loads `public/workhero-html/index.html` on this origin.
 
 To replace the published game after a new Unity build:
 
@@ -54,7 +54,7 @@ Historical full-viewport browser regression (before removing the floating Back c
 ## After a game build: copy it here
 
 Every WebGL build of the game is copied into this site so `/play/webgl` serves the newest one. Run these from the Workhero repo after a successful build
-(the full rule is "WebGL delivery" and "Android APK delivery" in `Workhero/.claude/rules/tech-stack.md`):
+(the full rule is "WebGL delivery" in `Workhero/.claude/rules/tech-stack.md`):
 
 ```sh
 npm --prefix ../workhero-wiki run sync:webgl -- "$PWD/../_build/workhero-html"        # WebGL: replaces public/workhero-html (/play/webgl)
@@ -62,6 +62,6 @@ npm --prefix ../workhero-wiki test
 npm --prefix ../workhero-wiki run build
 ```
 
-The sync replaces the previous copy and keeps the original build. **The Android APK is not copied here** (user, 2026-11-06): the developer uploads it
-to the Google Drive folder that `ANDROID_APK_URL` opens, replacing the old file. GitHub refuses files over 100 MB, so never add an APK to this repo.
+The sync replaces the previous copy and keeps the original build. There is no Android download on the site (the game targets Steam). Never add an APK to this repo
+(GitHub refuses files over 100 MB).
 Commit, push and deploy only when asked.

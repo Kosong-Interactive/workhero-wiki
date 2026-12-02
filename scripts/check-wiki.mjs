@@ -42,7 +42,7 @@ try {
 
   const { default: App } = await server.ssrLoadModule('/src/App.tsx')
   const { LangProvider } = await server.ssrLoadModule('/src/i18n.tsx')
-  const { PLAY_URL, GAME_PLAYABLE, ANDROID_APK_URL } = await server.ssrLoadModule('/src/config.ts')
+  const { PLAY_URL, GAME_PLAYABLE } = await server.ssrLoadModule('/src/config.ts')
   const routes = ['/', '/play', '/play/webgl', '/how-to-play', '/learn', '/projects', '/shop', '/missions', '/coworkers']
   for (const lang of ['en', 'id']) {
     globalThis.localStorage = { getItem: () => lang }
@@ -59,7 +59,8 @@ try {
       if (route === '/play') {
         assert.match(html, /Unity WebGL/)
         if (GAME_PLAYABLE) assert.ok(html.includes(`href="${PLAY_URL}"`), 'WebGL opens the internal game page')
-        if (ANDROID_APK_URL) assert.ok(html.includes(`href="${ANDROID_APK_URL}"`))
+        assert.match(html, /PC · Steam/)
+        assert.doesNotMatch(html, /Android|APK/, 'the game targets Steam, not Android (user, 2026-12-02)')
       }
       if (route === '/shop') {
         assert.match(html, /Not available on Demo/)
