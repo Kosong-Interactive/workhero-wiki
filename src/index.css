@@ -228,3 +228,27 @@ td code { display: inline-block; margin-top: 6px; font-size: 12px; overflow-wrap
 .shop-card.locked { opacity: 0.72; }
 .prop-stats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-size: 0.85rem; }
 .big-404 { font-size: clamp(4rem, 18vw, 9rem); font-weight: 800; color: #e6ad43; line-height: 1; margin: 12px 0 0; }
+/* A field stacks its label over its control: the row rule's flex basis (220–260px) must not stretch a select or input downwards inside it. */
+.field select, .field input { flex: none; }
+.field input[type=checkbox] { width: auto; padding: 0; margin: 0 6px 0 0; vertical-align: middle; }
+
+/* Shop items as product cards (user, 2026-12-02: "rapihin kayak olshop"): the picture on top, then the name, the price and the stats. */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 12px; }
+.product-card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.product-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.product-image { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 40%, #2a3346 0%, #1e2432 70%); }
+.product-image .icon { width: 62%; height: auto; max-height: 82%; object-fit: contain; }
+.product-card.locked .product-image .icon { filter: grayscale(.7); opacity: .55; }
+.product-ribbon { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 8px; background: rgba(17, 20, 27, .88); color: #f2e8d5; font-size: 12px; font-weight: 700; text-align: center; }
+.product-tag { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: #1a1f2b; font-size: 11px; font-weight: 700; }
+.product-body { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 12px; flex: 1; }
+.product-name { margin: 0; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.product-price { font-size: 18px; font-weight: 800; color: var(--accent); }
+.product-price .currency { gap: 6px; }
+.product-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; background: #232a39; color: var(--muted); white-space: nowrap; }
+.chip.fame { color: #f5c451; }
+.chip.productivity { color: #8fd19e; }
+.chip.mood { color: #7cc4e0; }
+.product-colours { margin-top: auto; font-size: 12px; color: var(--muted); }
+.product-card.locked .product-name, .product-card.locked .product-price { opacity: .7; }

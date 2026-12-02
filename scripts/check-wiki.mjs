@@ -64,7 +64,7 @@ try {
       }
       if (route === '/shop') {
         assert.match(html, /Not available on Demo/)
-        assert.equal((html.match(/class="shop-card/g) ?? []).length, wiki.props.length, 'every item is listed, none hidden')
+        assert.equal((html.match(/class="product-card/g) ?? []).length, wiki.props.length, "every item is listed, none hidden")
       }
       if (route === '/coworkers') assert.match(html, /404/)
       if (route === '/how-to-play') assert.match(html, lang === 'en' ? /No time passes while the game is closed/ : /Waktu tidak berjalan saat game ditutup/)

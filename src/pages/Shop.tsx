@@ -3,7 +3,6 @@ import { wiki } from '../data'
 import { useLang } from '../i18n'
 import Icon from '../components/Icon'
 import Currency from '../components/Currency'
-import DemoTag from '../components/DemoTag'
 
 export default function Shop() {
   const { tr } = useLang()
@@ -35,19 +34,23 @@ export default function Shop() {
     {shown.length === 0 && <p>{tr('No items match.', 'Tidak ada item yang cocok.')}</p>}
     {categories.map(cat => <section key={cat}>
       <h3>{cat}</h3>
-      <div className="card-grid shop">{shown.filter(p => p.group + ' / ' + p.category === cat).map(p => <div key={p.id} className={'shop-card' + (p.demoLocked ? ' locked' : '')}>
-        <Icon src={p.icon} size={64} />
-        <h3>{p.name}</h3>
-        <Currency kind="cash" value={p.price} />
-        <div className="prop-stats">
-          {p.fame > 0 && <span>{tr('Needs', 'Butuh')} <Currency kind="fame" value={p.fame} /></span>}
-          {p.mood > 0 && <span>Mood +{p.mood}</span>}
-          {p.productivity > 0 && <span>Productivity +{p.productivity}</span>}
-          {p.colours > 1 && <span>{p.colours} {tr('colours', 'warna')}</span>}
+      <div className="product-grid">{shown.filter(p => p.group + ' / ' + p.category === cat).map(p => <article key={p.id} className={'product-card' + (p.demoLocked ? ' locked' : '')}>
+        <div className="product-image">
+          <Icon src={p.icon} size={120} alt={p.name} />
+          {p.demoLocked && <span className="product-ribbon">Not available on Demo</span>}
+          {p.starter && <span className="product-tag">{tr('Starting item', 'Item awal')}</span>}
         </div>
-        {p.starter && <span className="badge">{tr('Starting item', 'Item awal')}</span>}
-        {p.demoLocked && <DemoTag />}
-      </div>)}</div>
+        <div className="product-body">
+          <h3 className="product-name" title={p.name}>{p.name}</h3>
+          <div className="product-price"><Currency kind="cash" value={p.price} /></div>
+          <div className="product-chips">
+            {p.fame > 0 && <span className="chip fame">★ {tr('Needs', 'Butuh')} {p.fame} Fame</span>}
+            {p.productivity > 0 && <span className="chip productivity">+{p.productivity} Productivity</span>}
+            {p.mood > 0 && <span className="chip mood">+{p.mood} Mood</span>}
+          </div>
+          {p.colours > 1 && <div className="product-colours">{p.colours} {tr('colours', 'warna')}</div>}
+        </div>
+      </article>)}</div>
     </section>)}
   </>
 }
