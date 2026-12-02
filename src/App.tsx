@@ -1,43 +1,29 @@
 import { useEffect } from 'react'
-import { NavLink, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import PlayButton from './components/PlayButton'
 import { useLang } from './i18n'
 import Home from './pages/Home'
 import Play from './pages/Play'
 import WebGLPlay from './pages/WebGLPlay'
-import Offices from './pages/Offices'
-import Shop from './pages/Shop'
-import Upgrades from './pages/Upgrades'
-import Gear from './pages/Gear'
-import Packages from './pages/Packages'
-import Missions from './pages/Missions'
+import HowToPlay from './pages/HowToPlay'
+import Learn from './pages/Learn'
 import Projects from './pages/Projects'
-import Calculator from './pages/Calculator'
-import Economy from './pages/Economy'
-import Mechanics from './pages/Mechanics'
-import Glossary from './pages/Glossary'
+import Shop from './pages/Shop'
+import Missions from './pages/Missions'
+import Coworkers from './pages/Coworkers'
 
-function LegacyOffice() {
-  const { id } = useParams()
-  return <Navigate to={'/offices/' + encodeURIComponent(id ?? '')} replace />
-}
 export default function App() {
   const { lang, setLang, tr } = useLang()
   const { pathname } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   const links: [string, string][] = [
     ['/', tr('Home', 'Beranda')],
-    ['/mechanics', tr('How it works', 'Cara kerja')],
-    ['/upgrades', tr('Upgrades', 'Upgrade')],
-    ['/gear', 'Gear & Bag'],
-    ['/packages', 'Package'],
-    ['/missions', tr('Missions', 'Misi')],
+    ['/how-to-play', tr('How to play', 'Cara main')],
+    ['/learn', 'Learn'],
     ['/projects', 'Projects'],
-    ['/offices', tr('Offices', 'Office')],
-    ['/shop', tr('Shop', 'Toko')],
-    ['/calculator', tr('Calculator', 'Kalkulator')],
-    ['/economy', tr('Currencies', 'Mata uang')],
-    ['/glossary', tr('Glossary', 'Glosarium')],
+    ['/shop', 'Shop & Build'],
+    ['/missions', tr('Missions', 'Misi')],
+    ['/coworkers', tr('Coworkers', 'Coworker')],
   ]
   if (pathname.replace(/\/+$/, '') === '/play/webgl') return <WebGLPlay />
   return <>
@@ -54,26 +40,17 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/play" element={<Play />} />
-        <Route path="/mechanics" element={<Mechanics />} />
-        <Route path="/upgrades" element={<Upgrades />} />
-        <Route path="/gear" element={<Gear />} />
-        <Route path="/packages" element={<Packages />} />
-        <Route path="/missions" element={<Missions />} />
+        <Route path="/how-to-play" element={<HowToPlay />} />
+        <Route path="/learn" element={<Learn />} />
         <Route path="/projects" element={<Projects />} />
-        <Route path="/events" element={<Navigate to="/projects" replace />} />
-        <Route path="/offices" element={<Offices />} />
-        <Route path="/offices/:id" element={<Offices />} />
         <Route path="/shop" element={<Shop />} />
-        <Route path="/calculator" element={<Calculator />} />
-        <Route path="/economy" element={<Economy />} />
-        <Route path="/glossary" element={<Glossary />} />
-        <Route path="/skins" element={<Navigate to="/offices" replace />} />
-        <Route path="/skins/:id" element={<LegacyOffice />} />
-        <Route path="/workplaces" element={<Navigate to="/offices" replace />} />
-        <Route path="/workplaces/:id" element={<LegacyOffice />} />
-        <Route path="/servers" element={<Navigate to="/mechanics" replace />} />
-        <Route path="/effects" element={<Navigate to="/upgrades" replace />} />
-        <Route path="/compare" element={<Navigate to="/offices" replace />} />
+        <Route path="/missions" element={<Missions />} />
+        <Route path="/achievements" element={<Navigate to="/missions" replace />} />
+        <Route path="/coworkers" element={<Coworkers />} />
+        {/* The Idle RPG wiki's pages are gone (2026-12-02): their old links land on the nearest page of the new game. */}
+        {['/mechanics', '/upgrades', '/economy', '/glossary', '/calculator', '/servers', '/effects'].map(path => <Route key={path} path={path} element={<Navigate to="/how-to-play" replace />} />)}
+        {['/gear', '/packages', '/offices', '/offices/:id', '/skins', '/skins/:id', '/workplaces', '/workplaces/:id', '/compare'].map(path => <Route key={path} path={path} element={<Navigate to="/" replace />} />)}
+        <Route path="/events" element={<Navigate to="/projects" replace />} />
         <Route path="*" element={<><h1>{tr('Page not found', 'Halaman tidak ditemukan')}</h1><NavLink to="/">{tr('Back to Home', 'Kembali ke Beranda')}</NavLink></>} />
       </Routes>
     </main>

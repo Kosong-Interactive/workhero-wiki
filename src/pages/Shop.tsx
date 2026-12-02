@@ -1,30 +1,53 @@
-import { Link } from 'react-router-dom'
+import { useMemo, useState } from 'react'
 import { wiki } from '../data'
 import { useLang } from '../i18n'
-import { duration } from '../format'
 import Icon from '../components/Icon'
 import Currency from '../components/Currency'
+import DemoTag from '../components/DemoTag'
 
 export default function Shop() {
   const { tr } = useLang()
+  const groups = useMemo(() => [...new Set(wiki.props.map(p => p.group))], [])
+  const [group, setGroup] = useState('')
+  const [query, setQuery] = useState('')
+  const [demoOnly, setDemoOnly] = useState(false)
+  const q = query.trim().toLowerCase()
+  const shown = wiki.props.filter(p => (!group || p.group === group) && (!q || (p.name + ' ' + p.category).toLowerCase().includes(q)) && (!demoOnly || !p.demoLocked))
+  const categories = [...new Set(shown.map(p => p.group + ' / ' + p.category))]
+  const locked = wiki.props.filter(p => p.demoLocked).length
   return <>
-    <h1>{tr('Shop', 'Toko')}</h1>
-    <p className="lead">{tr('Spend ECash on boost items and Common Packages. Spend Current Fame on offices and permanent upgrades.', 'Belanjakan ECash untuk item boost dan Package Common. Gunakan Current Fame untuk office dan upgrade permanen.')}</p>
-    <h2>{tr('Boost items', 'Item boost')}</h2>
-    <p>{tr('Four boosts, each sold in five sizes shown as the gear tiers. A purchase goes into Bag → Items and is not used straight away: press USE there when you want it. Using one adds its time to that boost; a running boost is extended, never stacked.', 'Empat boost, masing-masing dijual dalam lima ukuran yang ditandai seperti tier gear. Item yang dibeli masuk ke Bag → Items dan tidak langsung terpakai: tekan USE di sana saat kamu mau. Memakai item menambah durasi boost itu; boost yang sedang berjalan diperpanjang, tidak ditumpuk.')}</p>
-    {wiki.shop.map(boost => <section key={boost.id}>
-      <h3><Icon src={boost.icon} size={28} /> {tr(boost.name, boost.nameId)}</h3>
-      <p className="muted">{tr(boost.description, boost.descriptionId)}</p>
-      <div className="card-grid shop">{boost.sizes.map(size => <div key={size.tier} className="shop-card">
-        <Icon src={size.icon} size={56} /><h3>{size.name}</h3>
-        <span className={'badge tier-' + size.tier.toLowerCase()}>{size.tier} · {duration(size.duration)}</span>
-        <p>{size.description}</p><Currency kind="ecash" value={size.cost} />
+    <h1>{tr('Shop & Build', 'Shop & Build')}</h1>
+    <p className="lead">{tr(`${wiki.props.length} items, bought with Cash and placed in your room in Build mode. Some need Fame first (Fame is a requirement, not spent).`, `${wiki.props.length} item, dibeli dengan Cash dan ditaruh di ruanganmu lewat Build mode. Sebagian butuh Fame dulu (Fame hanya syarat, tidak terpakai).`)}</p>
+    <h2>{tr('Build mode', 'Build mode')}</h2>
+    <ul className="bullets">
+      <li>{tr(`The room is ${wiki.rules.roomMetres} × ${wiki.rules.roomMetres} m, a floor grid of ${wiki.rules.roomTiles} × ${wiki.rules.roomTiles} tiles of 0.5 m, plus wall spots and small props that sit on desks and shelves. A piece shows green where it fits and red where it does not.`, `Ruangan berukuran ${wiki.rules.roomMetres} × ${wiki.rules.roomMetres} m, grid lantai ${wiki.rules.roomTiles} × ${wiki.rules.roomTiles} tile 0,5 m, ditambah spot dinding dan prop kecil yang diletakkan di meja dan rak. Prop berwarna hijau di tempat yang muat dan merah di tempat yang tidak.`)}</li>
+      <li>{tr('A placed prop can be moved, turned, stored in your inventory or sold for half its price. Mood comes from every prop in the room; Productivity from what your character works with (a computer and what is connected to it).', 'Prop yang sudah ditaruh bisa dipindah, diputar, disimpan di inventory atau dijual setengah harga. Mood datang dari semua prop di ruangan; Productivity dari yang dipakai karakter untuk bekerja (komputer dan yang tersambung).')}</li>
+      <li>{tr('The starting desk, chair and laptop can be moved and stored but not sold. A second copy you buy can be sold.', 'Meja, kursi dan laptop awal bisa dipindah dan disimpan tetapi tidak bisa dijual. Salinan kedua yang kamu beli bisa dijual.')}</li>
+      <li>{tr('A desktop computer works once its CPU is linked to a monitor and a keyboard; a laptop works on its own.', 'Komputer desktop bisa dipakai setelah CPU-nya tersambung ke monitor dan keyboard; laptop bisa langsung dipakai.')}</li>
+    </ul>
+    <h2>{tr('Catalog', 'Katalog')}</h2>
+    <p className="muted">{tr(`One entry per item; "colours" shows how many colour versions it comes in. ${locked} entries are locked in the demo build.`, `Satu entri per item; "warna" menunjukkan jumlah versi warnanya. ${locked} entri terkunci di versi demo.`)}</p>
+    <div className="filters">
+      <label className="field">{tr('Group', 'Grup')}<select value={group} onChange={e => setGroup(e.target.value)}><option value="">{tr('All groups', 'Semua grup')}</option>{groups.map(g => <option key={g}>{g}</option>)}</select></label>
+      <label className="field">{tr('Search', 'Cari')}<input value={query} onChange={e => setQuery(e.target.value)} placeholder={tr('Name or category', 'Nama atau kategori')} /></label>
+      <label className="field"><span><input type="checkbox" checked={demoOnly} onChange={e => setDemoOnly(e.target.checked)} /> {tr('Only what the demo sells', 'Hanya yang dijual di demo')}</span></label>
+    </div>
+    {shown.length === 0 && <p>{tr('No items match.', 'Tidak ada item yang cocok.')}</p>}
+    {categories.map(cat => <section key={cat}>
+      <h3>{cat}</h3>
+      <div className="card-grid shop">{shown.filter(p => p.group + ' / ' + p.category === cat).map(p => <div key={p.id} className={'shop-card' + (p.demoLocked ? ' locked' : '')}>
+        <Icon src={p.icon} size={64} />
+        <h3>{p.name}</h3>
+        <Currency kind="cash" value={p.price} />
+        <div className="prop-stats">
+          {p.fame > 0 && <span>{tr('Needs', 'Butuh')} <Currency kind="fame" value={p.fame} /></span>}
+          {p.mood > 0 && <span>Mood +{p.mood}</span>}
+          {p.productivity > 0 && <span>Productivity +{p.productivity}</span>}
+          {p.colours > 1 && <span>{p.colours} {tr('colours', 'warna')}</span>}
+        </div>
+        {p.starter && <span className="badge">{tr('Starting item', 'Item awal')}</span>}
+        {p.demoLocked && <DemoTag />}
       </div>)}</div>
     </section>)}
-    <p className="muted">{tr('Boost timers run on real time, offline too, and survive Promote. Each item bought counts as one Shop purchase for the Buy Shop Items missions, whatever its size. A Large project can also pay a 1 h boost item.', 'Timer boost berjalan dengan waktu nyata, termasuk saat offline, dan bertahan setelah Promote. Setiap item yang dibeli dihitung satu pembelian Toko untuk misi Beli Item Toko, berapa pun ukurannya. Project Large juga bisa memberi item boost 1 jam.')} <Link to="/projects">{tr('See Projects →', 'Lihat Projects →')}</Link></p>
-    <h2>Package</h2>
-    <div className="summary"><Icon src={wiki.packages.tiers[0].icon} size={56} /><div><strong>{tr('Common Package', 'Package Common')}</strong><p className="muted">x1 <Currency kind="ecash" value={wiki.packages.cost} /> · x{wiki.packages.tenPack.count} <Currency kind="ecash" value={wiki.packages.tenPack.cost} /> · {tr('Adds owned Common Packages, each opened separately for a random gear piece. Each Package bought counts as one Shop purchase.', 'Menambah Package Common milikmu, masing-masing dibuka terpisah untuk gear acak. Setiap Package yang dibeli dihitung satu pembelian Toko.')}</p><Link to="/packages">{tr('See all Package odds →', 'Lihat semua peluang Package →')}</Link></div></div>
-    <h2>{tr('Fame purchases', 'Pembelian Fame')}</h2>
-    <div className="card-grid shop"><Link className="shop-card guide-card" to="/offices"><h3>{tr('Offices', 'Office')}</h3><p>{tr('Career looks with equipped-only Auto LoC and Cash per Task multipliers. Changing office triggers Promote.', 'Tampilan karier dengan multiplier Auto LoC dan Cash per Task saat dipakai. Ganti office memicu Promote.')}</p></Link><Link className="shop-card guide-card" to="/upgrades"><h3>{tr('Permanent upgrades', 'Upgrade permanen')}</h3><p>{tr('Global bonuses, Head Start, Core Stat level cap, and offline time. Fully refundable.', 'Bonus global, Head Start, batas level Core Stat, dan waktu offline. Bisa direfund penuh.')}</p></Link></div>
   </>
 }

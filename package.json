@@ -4,7 +4,6 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "extract": "node scripts/extract.mjs",
     "test": "node scripts/check-wiki.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",

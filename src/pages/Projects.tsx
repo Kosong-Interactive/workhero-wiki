@@ -1,34 +1,41 @@
-import { wiki } from '../data'
+import { useState } from 'react'
+import { wiki, hoursText } from '../data'
 import { useLang } from '../i18n'
-import { duration } from '../format'
 import Icon from '../components/Icon'
 import Currency from '../components/Currency'
+import DemoTag from '../components/DemoTag'
 
 export default function Projects() {
-  const { tr } = useLang()
-  const p = wiki.projects
-  const itemName = (tier: string) => wiki.shop.map(boost => boost.sizes.find(size => size.tier === tier)?.name).join(' / ')
+  const { tr, lang } = useLang()
+  const r = wiki.rules
+  const [skill, setSkill] = useState('')
+  const jobs = wiki.jobs.filter(j => !skill || j.skill === skill).slice().sort((a, b) => a.requiredLevel - b.requiredLevel)
   return <>
     <h1>Projects</h1>
-    <p className="lead">{tr('Side jobs taken on beside the main work. The board offers three projects, one per size; pick one and finish its goal before its time runs out for ECash or a boost item.', 'Kerja sampingan di luar pekerjaan utama. Papan menawarkan tiga project, satu per ukuran; pilih satu dan selesaikan targetnya sebelum waktunya habis untuk mendapat ECash atau item boost.')}</p>
-    <h2>{tr('How it works', 'Cara kerja')}</h2>
+    <p className="lead">{tr('Jobs from the Projects board. Accept one into the job slot; it moves only while your character works at a desk, at your skill level × (1 + Productivity / 100) per game hour.', 'Job dari papan Projects. Terima satu ke slot job; job hanya berjalan saat karaktermu bekerja di meja, dengan kecepatan level skill × (1 + Productivity / 100) per jam game.')}</p>
     <ul className="bullets">
-      <li>{tr('Only one project runs at a time. Starting one rolls a new offer of the same size in its place.', 'Hanya satu project yang berjalan dalam satu waktu. Memulai project mengacak penawaran baru dengan ukuran yang sama di tempatnya.')}</li>
-      <li>{tr('The time limit runs on real time, also while the game is closed.', 'Batas waktu berjalan dengan waktu nyata, juga saat game ditutup.')}</li>
-      <li>{tr('A finished project never expires: its reward waits for CLAIM, even days later. A project that is not finished when its time runs out is dropped with no penalty.', 'Project yang sudah selesai tidak pernah hangus: reward menunggu CLAIM, bahkan beberapa hari kemudian. Project yang belum selesai saat waktunya habis dibuang tanpa penalti.')}</li>
-      <li>{tr('DROP abandons the running project (a second tap confirms).', 'DROP membatalkan project yang berjalan (tap kedua untuk konfirmasi).')}</li>
-      <li>{tr('Each offer shows its reward before you start: either ECash or one boost item, never both. Rewards are rolled with the offer and do not change on reload.', 'Setiap penawaran menunjukkan reward sebelum dimulai: ECash atau satu item boost, tidak keduanya. Reward diacak bersama penawaran dan tidak berubah saat reload.')}</li>
-      <li>{tr('REROLL replaces all three offers:', 'REROLL mengganti ketiga penawaran:')} {p.freeRerolls} {tr('free a day, then', 'gratis per hari, lalu')} {p.adRerolls} {tr('more by watching an ad. They reset on a new local day.', 'lagi dengan menonton iklan. Direset pada hari lokal baru.')}</li>
-      <li>{tr('The Projects button shows a dot while a project is finished or none is running.', 'Tombol Projects menampilkan titik saat ada project selesai atau tidak ada yang berjalan.')}</li>
+      <li>{tr('The board shows a few jobs per skill near your level and is drawn again when a skill levels up. A job above your skill level is locked.', 'Papan menampilkan beberapa job per skill di sekitar levelmu dan diacak ulang saat skill naik level. Job di atas level skillmu terkunci.')}</li>
+      <li>{tr(`Pay: Cash (scaled by Fame, up to x${r.maxFameMultiplier}), EXP for the job's skill, and Fame. Working drains ${r.workDrainPerHour} Energy an hour.`, `Bayaran: Cash (dikali Fame, sampai x${r.maxFameMultiplier}), EXP untuk skill job itu, dan Fame. Kerja menguras ${r.workDrainPerHour} Energy per jam.`)}</li>
+      <li>{tr('The card shows the time left ("Remaining 1 day 6 hours"), red when a third is left, and "Late" after the deadline.', 'Kartu menampilkan sisa waktu ("Remaining 1 day 6 hours"), merah saat tinggal sepertiga, dan "Late" setelah deadline.')}</li>
     </ul>
-    <h2>{tr('Goals', 'Target')}</h2>
-    <div className="table-wrap"><table><thead><tr><th>Project</th><th>{tr('Goal', 'Target')}</th>{p.sizes.map(size => <th key={size.name}>{size.name} · {duration(size.minutes * 60)}</th>)}<th>{tr('Counts offline', 'Dihitung offline')}</th></tr></thead>
-      <tbody>{p.goals.map(goal => <tr key={goal.id}><td><Icon src={goal.icon} size={24} /> {goal.name}</td><td>{tr(goal.goal, goal.goalId)}</td>{goal.targets.map((target, i) => <td key={i}>{target}</td>)}<td>{goal.countsOffline ? tr('Yes', 'Ya') : tr('No', 'Tidak')}</td></tr>)}</tbody></table></div>
-    <p className="muted">{tr('Only Bugfix Sprint progresses while away: Tasks cleared offline count for the part of the absence before the time limit. Offline play never fights a boss or buys stats, so Ship It and Refactor only progress while you play and usually run out if you leave.', 'Hanya Bugfix Sprint yang berjalan saat ditinggal: Task yang diselesaikan offline dihitung untuk bagian waktu sebelum batasnya habis. Mode offline tidak pernah melawan boss atau membeli stat, jadi Ship It dan Refactor hanya maju saat bermain dan biasanya hangus jika ditinggal.')}</p>
-    <h2>{tr('Rewards', 'Reward')}</h2>
-    <p>{tr('Small and Medium projects pay ECash. About', 'Project Small dan Medium memberi ECash. Sekitar')} {p.itemChance}% {tr('of Large offers pay a boost item of a random family instead.', 'penawaran Large memberi item boost dari jenis acak sebagai gantinya.')}</p>
-    <div className="table-wrap"><table><thead><tr><th>{tr('Size', 'Ukuran')}</th><th>{tr('Time limit', 'Batas waktu')}</th><th>ECash</th><th>{tr('or boost item', 'atau item boost')}</th></tr></thead>
-      <tbody>{p.sizes.map(size => <tr key={size.name}><td>{size.name}</td><td>{duration(size.minutes * 60)}</td><td><Currency kind="ecash" value={size.minECash} />–<Currency kind="ecash" value={size.maxECash} /></td><td>{size.itemTier && size.itemDuration ? <><span className={'tier-' + size.itemTier.toLowerCase()}>{size.itemTier}</span> · {duration(size.itemDuration)} ({itemName(size.itemTier)})</> : '—'}</td></tr>)}</tbody></table></div>
-    <p className="muted">{tr('Projects repeat and have no daily cap, unlike Missions, which pay once per step. A boost item reward goes into Bag → Items, ready to USE.', 'Projects bisa diulang dan tidak punya batas harian, berbeda dengan Misi yang hanya memberi sekali per langkah. Reward item boost masuk ke Bag → Items, siap di-USE.')}</p>
+    <h2>{tr('Late jobs', 'Job terlambat')}</h2>
+    <div className="table-wrap"><table><thead><tr><th>{tr('Delivered', 'Diantar')}</th><th>Cash</th><th>EXP</th><th>Fame</th></tr></thead><tbody>
+      <tr><td>{tr('On time', 'Tepat waktu')}</td><td>{tr('Full', 'Penuh')}</td><td>{tr('Full', 'Penuh')}</td><td>{tr('Full', 'Penuh')}</td></tr>
+      <tr><td>{tr(`Up to ${r.lateHalvedUntilHours} hours late`, `Telat sampai ${r.lateHalvedUntilHours} jam`)}</td><td>{tr('Half', 'Setengah')}</td><td>{tr('Half', 'Setengah')}</td><td>{tr('Full', 'Penuh')}</td></tr>
+      <tr><td>{tr(`Up to ${r.lateFameCostUntilHours} hours late`, `Telat sampai ${r.lateFameCostUntilHours} jam`)}</td><td>{tr('Half', 'Setengah')}</td><td>{tr('Half', 'Setengah')}</td><td>{tr('Loses half the job’s Fame', 'Kehilangan setengah Fame job')}</td></tr>
+      <tr><td>{tr(`More than ${r.lateFameCostUntilHours} hours late`, `Telat lebih dari ${r.lateFameCostUntilHours} jam`)}</td><td>{tr('None', 'Tidak ada')}</td><td>{tr('Half', 'Setengah')}</td><td>{tr('Loses the job’s Fame', 'Kehilangan Fame job')}</td></tr>
+    </tbody></table></div>
+    <p className="muted">{tr('Abandoning a job pays nothing; past the deadline it costs Fame the same way. Fame never goes below 0.', 'Membatalkan job tidak memberi apa-apa; setelah deadline, Fame berkurang dengan cara yang sama. Fame tidak pernah di bawah 0.')}</p>
+    <h2>{tr(`All ${wiki.jobs.length} jobs`, `Semua ${wiki.jobs.length} job`)}</h2>
+    <div className="filters"><label className="field">Skill<select value={skill} onChange={e => setSkill(e.target.value)}>
+      <option value="">{tr('All skills', 'Semua skill')}</option><option>Developer</option><option>Designer</option><option>Video Editor</option>
+    </select></label></div>
+    <div className="table-wrap"><table><thead><tr><th>Job</th><th>Skill</th><th>{tr('Level', 'Level')}</th><th>{tr('Time', 'Waktu')}</th><th>{tr('Pay (at 0 Fame)', 'Bayaran (0 Fame)')}</th><th>EXP</th><th>Fame</th></tr></thead><tbody>
+      {jobs.map(j => <tr key={j.id}>
+        <td><Icon src={j.icon} size={24} /> <b>{j.title}</b><br /><small className="muted">{j.company} · {j.summary}</small>{j.demoLocked && <><br /><DemoTag /></>}</td>
+        <td>{j.skill}</td><td>{j.requiredLevel} <small className="muted">({j.level})</small></td><td>{hoursText(j.hours, lang === 'id')}</td>
+        <td><Currency kind="cash" value={j.cash} /></td><td>+{j.exp}</td><td>+{j.fame}</td>
+      </tr>)}
+    </tbody></table></div>
   </>
 }

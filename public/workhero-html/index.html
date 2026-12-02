@@ -5,7 +5,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Workhero</title>
-    <!-- Installable as an app (user, 2026-11-07): the manifest gives the browser's install prompt its name, icons and a full-screen portrait window. -->
+    <!-- Installable as an app (user, 2026-11-07): the manifest gives the browser's install prompt its name, icons and a full-screen landscape window. -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#11141B">
     <link rel="icon" type="image/png" sizes="192x192" href="TemplateData/icon-192.png">
@@ -30,10 +30,7 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        /* The page beside the game column on a desktop: the loader's dark grey with the WorkHero watermark on a diagonal (the same tile the engine's
-           PortraitColumn bars use), a sixth of the screen's height. */
-        background: #11141B url('TemplateData/watermark.png') center / 16.667vh repeat;
-        background-size: 16.667dvh;
+        background: #11141B;
         touch-action: none;
         overscroll-behavior: none;
       }
@@ -45,27 +42,67 @@
         height: 100%;
       }
 
-      /* A landscape desktop shows the game in a phone-shaped column (user, 2026-11-06): the sides are plain page, not drawn by Unity, so a wide
-         window renders far fewer pixels. Phones and tablets (a coarse pointer, no hover) and portrait screens keep the full screen. */
-      @media (orientation: landscape) and (hover: hover) and (pointer: fine) {
-        #unity-container {
-          margin: 0 auto;
-          width: min(100%, calc(100vh * 9 / 16));
-          width: min(100%, calc(100dvh * 9 / 16));
-        }
-      }
-
       #unity-canvas {
         width: 100%;
         height: 100%;
         display: block;
         touch-action: none;
       }
+
+      /* The game is locked to landscape (user, 2026-11-11). A browser cannot lock a phone's orientation outside fullscreen, so a touch device held upright
+         gets this cover asking for a turn; a desktop window of any shape never does. */
+      #rotate-cover {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: #11141B;
+        color: #F4F1EA;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 24px;
+        padding: 24px;
+      }
+
+      #rotate-cover svg {
+        width: 96px;
+        height: 96px;
+        animation: rotate-hint 2.4s ease-in-out infinite;
+      }
+
+      #rotate-cover p {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      @keyframes rotate-hint {
+        0%, 20% { transform: rotate(0deg); }
+        60%, 100% { transform: rotate(-90deg); }
+      }
+
+      @media (orientation: portrait) and (hover: none) and (pointer: coarse) {
+        #rotate-cover {
+          display: flex;
+        }
+      }
     </style>
   </head>
   <body>
+    <div id="rotate-cover" role="alert">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#F5A623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="20" y="6" width="24" height="44" rx="4"/>
+        <line x1="29" y1="44" x2="35" y2="44"/>
+        <path d="M14 58h36M44 52l6 6-6 6" transform="translate(0 -4)"/>
+      </svg>
+      <p>Rotate your device to landscape</p>
+    </div>
     <div id="unity-container">
-      <canvas id="unity-canvas" width=540 height=960 tabindex="-1"></canvas>
+      <canvas id="unity-canvas" width=960 height=540 tabindex="-1"></canvas>
     </div>
     <script src="Build/workhero-html.loader.js"></script>
     <script>

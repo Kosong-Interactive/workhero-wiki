@@ -222,3 +222,9 @@ td code { display: inline-block; margin-top: 6px; font-size: 12px; overflow-wrap
 .webgl-loading-card .play-btn { font: inherit; cursor: pointer; border: 0; }
 
 .webgl-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Idle Management (2026-12-02) */
+.demo-tag { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: #1c2833; color: #f2e8d5; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.shop-card.locked { opacity: 0.72; }
+.prop-stats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-size: 0.85rem; }
+.big-404 { font-size: clamp(4rem, 18vw, 9rem); font-weight: 800; color: #e6ad43; line-height: 1; margin: 12px 0 0; }
