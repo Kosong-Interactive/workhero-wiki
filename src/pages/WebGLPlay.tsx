@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n'
 
+interface InstallPrompt extends Event { prompt(): Promise<void> }
+
 export default function WebGLPlay() {
   const { tr } = useLang()
   const frame = useRef<HTMLIFrameElement>(null)
@@ -9,6 +11,7 @@ export default function WebGLPlay() {
   const [progress, setProgress] = useState(0)
   const [failed, setFailed] = useState(false)
   const [slow, setSlow] = useState(false)
+  const [installPrompt, setInstallPrompt] = useState<InstallPrompt | null>(null)
   // A browser offers to install only the top page, never an iframe: while the game plays here the page points at the game's own manifest, so
   // the install prompt installs the game (opening /workhero-html full screen) instead of the wiki.
   useEffect(() => {
@@ -18,6 +21,19 @@ export default function WebGLPlay() {
     link.setAttribute('href', '/workhero-html/manifest.json')
     return () => { if (wiki) link.setAttribute('href', wiki) }
   }, [])
+  // Chrome and Edge hand over their install prompt as an event; keep it so the page can offer "Install as app" (desktop).
+  useEffect(() => {
+    function offer(event: Event) { event.preventDefault(); setInstallPrompt(event as InstallPrompt) }
+    function installed() { setInstallPrompt(null) }
+    window.addEventListener('beforeinstallprompt', offer)
+    window.addEventListener('appinstalled', installed)
+    return () => { window.removeEventListener('beforeinstallprompt', offer); window.removeEventListener('appinstalled', installed) }
+  }, [])
+  async function install() {
+    if (!installPrompt) return
+    await installPrompt.prompt()
+    setInstallPrompt(null)
+  }
   useEffect(() => {
     function receive(event: MessageEvent) {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return
@@ -55,6 +71,7 @@ export default function WebGLPlay() {
           <p role="status">{progress >= .9 ? tr('Starting the game…', 'Menyiapkan game…') : tr('Downloading game files…', 'Mengunduh file game…')}</p>
           {slow && <small>{tr('The first load can take longer. Keep this page open.', 'Loading pertama bisa lebih lama. Tetap buka halaman ini.')}</small>}
         </>}
+        {installPrompt && <button className="play-btn" type="button" onClick={install}>{tr('Install as app', 'Install sebagai aplikasi')}</button>}
       </section>
     </div>}
     </div>
