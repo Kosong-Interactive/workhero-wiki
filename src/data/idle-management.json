@@ -617,7 +617,7 @@
         },
         {
             "id": "dev-tablet-1",
-            "name": "Graphics Tablet 1",
+            "name": "Wacon Slate",
             "group": "Workstations",
             "category": "Gadgets",
             "price": 150,
@@ -631,7 +631,7 @@
         },
         {
             "id": "dev-tablet-2",
-            "name": "Graphics Tablet 2",
+            "name": "Wacon Slate Pro",
             "group": "Workstations",
             "category": "Gadgets",
             "price": 220,
@@ -645,7 +645,7 @@
         },
         {
             "id": "dev-tablet-3",
-            "name": "Graphics Tablet 3",
+            "name": "Wacon Studio Pro",
             "group": "Workstations",
             "category": "Gadgets",
             "price": 300,
@@ -659,7 +659,7 @@
         },
         {
             "id": "dev-tablet-4",
-            "name": "Graphics Tablet 4",
+            "name": "Wacon Studio Max",
             "group": "Workstations",
             "category": "Gadgets",
             "price": 420,
@@ -701,7 +701,7 @@
         },
         {
             "id": "lamp-d05",
-            "name": "Desk Lamp 1",
+            "name": "Lumina Swing Arm Lamp",
             "group": "Workstations",
             "category": "Desk Lamps",
             "price": 60,
@@ -715,7 +715,7 @@
         },
         {
             "id": "lamp-d07",
-            "name": "Desk Lamp 3",
+            "name": "Hexa Glow Lamp",
             "group": "Workstations",
             "category": "Desk Lamps",
             "price": 70,
@@ -729,7 +729,7 @@
         },
         {
             "id": "lamp-d08",
-            "name": "Desk Lamp 4",
+            "name": "Pebble Desk Lamp",
             "group": "Workstations",
             "category": "Desk Lamps",
             "price": 80,
@@ -743,7 +743,7 @@
         },
         {
             "id": "lamp-d01",
-            "name": "Desk Lamp 5",
+            "name": "Bendy Arc Lamp",
             "group": "Workstations",
             "category": "Desk Lamps",
             "price": 90,
@@ -757,7 +757,7 @@
         },
         {
             "id": "lamp-d02",
-            "name": "Desk Lamp 6",
+            "name": "Cream Gooseneck Lamp",
             "group": "Workstations",
             "category": "Desk Lamps",
             "price": 110,
@@ -771,7 +771,7 @@
         },
         {
             "id": "lamp-d03",
-            "name": "Desk Lamp 7",
+            "name": "Noir Dome Lamp",
             "group": "Workstations",
             "category": "Desk Lamps",
             "price": 140,
@@ -785,7 +785,7 @@
         },
         {
             "id": "lamp-d04",
-            "name": "Desk Lamp 8",
+            "name": "Oak Reading Lamp",
             "group": "Workstations",
             "category": "Desk Lamps",
             "price": 180,
@@ -827,7 +827,7 @@
         },
         {
             "id": "seat-couch-1",
-            "name": "Couch 1",
+            "name": "Ikeo Noir Armchair",
             "group": "Furniture",
             "category": "Sofas & Couches",
             "price": 180,
@@ -855,7 +855,7 @@
         },
         {
             "id": "seat-couch-2",
-            "name": "Couch 2",
+            "name": "Ikeo Noir Loveseat",
             "group": "Furniture",
             "category": "Sofas & Couches",
             "price": 320,
@@ -869,7 +869,7 @@
         },
         {
             "id": "seat-couch-3",
-            "name": "Couch 3",
+            "name": "Ikeo Linen Sofa",
             "group": "Furniture",
             "category": "Sofas & Couches",
             "price": 450,
@@ -883,7 +883,7 @@
         },
         {
             "id": "seat-couch-5",
-            "name": "Couch 4",
+            "name": "Ikeo Oak Lounge Chair",
             "group": "Furniture",
             "category": "Sofas & Couches",
             "price": 600,
@@ -897,7 +897,7 @@
         },
         {
             "id": "seat-couch-6",
-            "name": "Couch 5",
+            "name": "Ikeo Cloud Tub Chair",
             "group": "Furniture",
             "category": "Sofas & Couches",
             "price": 900,
@@ -925,7 +925,7 @@
         },
         {
             "id": "seat-beanbag-2",
-            "name": "Beanbag 2",
+            "name": "Bean Bagz Brick",
             "group": "Furniture",
             "category": "Beanbags & Footrests",
             "price": 110,
@@ -939,7 +939,7 @@
         },
         {
             "id": "seat-beanbag-3",
-            "name": "Beanbag 3",
+            "name": "Bean Bagz Moss",
             "group": "Furniture",
             "category": "Beanbags & Footrests",
             "price": 130,
@@ -953,7 +953,7 @@
         },
         {
             "id": "seat-beanbag-4",
-            "name": "Beanbag 4",
+            "name": "Bean Bagz Honey",
             "group": "Furniture",
             "category": "Beanbags & Footrests",
             "price": 150,
@@ -967,7 +967,7 @@
         },
         {
             "id": "table-1",
-            "name": "Table 1",
+            "name": "Ikeo Birch Dining Table",
             "group": "Furniture",
             "category": "Tables",
             "price": 80,
@@ -981,7 +981,7 @@
         },
         {
             "id": "table-2",
-            "name": "Table 2",
+            "name": "Ikeo Onyx Table",
             "group": "Furniture",
             "category": "Tables",
             "price": 100,
@@ -1023,7 +1023,7 @@
         },
         {
             "id": "table-round-1",
-            "name": "Round Table 2",
+            "name": "Ikeo Walnut Round Table",
             "group": "Furniture",
             "category": "Tables",
             "price": 140,
@@ -1037,7 +1037,7 @@
         },
         {
             "id": "table-coffee-2",
-            "name": "Coffee Table 2",
+            "name": "Ikeo Driftwood Coffee Table",
             "group": "Furniture",
             "category": "Tables",
             "price": 150,
@@ -1051,7 +1051,7 @@
         },
         {
             "id": "table-coffee-3",
-            "name": "Coffee Table 3",
+            "name": "Ikeo Lacquer Coffee Table",
             "group": "Furniture",
             "category": "Tables",
             "price": 180,
@@ -1093,7 +1093,7 @@
         },
         {
             "id": "store-shelf-1",
-            "name": "Storage Shelf 1",
+            "name": "Ikeo Grey Bookcase",
             "group": "Furniture",
             "category": "Shelves & Cabinets",
             "price": 100,
@@ -1121,7 +1121,7 @@
         },
         {
             "id": "store-shelf-2",
-            "name": "Storage Shelf 2",
+            "name": "Ikeo Industrial Rack",
             "group": "Furniture",
             "category": "Shelves & Cabinets",
             "price": 120,
@@ -1149,7 +1149,7 @@
         },
         {
             "id": "store-shelf-5",
-            "name": "Storage Shelf 3",
+            "name": "Ikeo Walnut Hutch",
             "group": "Furniture",
             "category": "Shelves & Cabinets",
             "price": 150,
@@ -1177,7 +1177,7 @@
         },
         {
             "id": "store-shelf-7",
-            "name": "Storage Shelf 4",
+            "name": "Ikeo Cubby Shelf",
             "group": "Furniture",
             "category": "Shelves & Cabinets",
             "price": 180,
@@ -1345,7 +1345,7 @@
         },
         {
             "id": "kit-app-toaster-2",
-            "name": "Toaster 2",
+            "name": "Toastero 4-Slice",
             "group": "Kitchen",
             "category": "Appliances",
             "price": 70,
@@ -1625,7 +1625,7 @@
         },
         {
             "id": "deco-floor-rug-1",
-            "name": "Rug 1",
+            "name": "Crimson Runner",
             "group": "Decoration",
             "category": "Rugs",
             "price": 60,
@@ -1639,7 +1639,7 @@
         },
         {
             "id": "deco-floor-rug-2",
-            "name": "Rug 2",
+            "name": "Crimson Mat",
             "group": "Decoration",
             "category": "Rugs",
             "price": 105,
@@ -1653,7 +1653,7 @@
         },
         {
             "id": "deco-floor-rug-3",
-            "name": "Rug 3",
+            "name": "Charcoal Rug",
             "group": "Decoration",
             "category": "Rugs",
             "price": 150,
@@ -1667,7 +1667,7 @@
         },
         {
             "id": "deco-floor-rug-4",
-            "name": "Rug 4",
+            "name": "Slate Rug",
             "group": "Decoration",
             "category": "Rugs",
             "price": 195,
@@ -1681,7 +1681,7 @@
         },
         {
             "id": "deco-floor-rug-5",
-            "name": "Rug 5",
+            "name": "Graphite Rug",
             "group": "Decoration",
             "category": "Rugs",
             "price": 240,
@@ -1695,7 +1695,7 @@
         },
         {
             "id": "store-box-1",
-            "name": "Cardboard Box 1",
+            "name": "Brown Archive Box",
             "group": "Decoration",
             "category": "Storage Boxes",
             "price": 25,
@@ -1709,7 +1709,7 @@
         },
         {
             "id": "store-box-2",
-            "name": "Cardboard Box 2",
+            "name": "Black Archive Box",
             "group": "Decoration",
             "category": "Storage Boxes",
             "price": 37,
@@ -1723,7 +1723,7 @@
         },
         {
             "id": "store-box-3",
-            "name": "Cardboard Box 3",
+            "name": "Open Cardboard Box",
             "group": "Decoration",
             "category": "Storage Boxes",
             "price": 49,
@@ -1737,7 +1737,7 @@
         },
         {
             "id": "store-box-4",
-            "name": "Cardboard Box 4",
+            "name": "Moving Box",
             "group": "Decoration",
             "category": "Storage Boxes",
             "price": 61,
@@ -1751,7 +1751,7 @@
         },
         {
             "id": "store-box-5",
-            "name": "Cardboard Box 5",
+            "name": "Taped Parcel Box",
             "group": "Decoration",
             "category": "Storage Boxes",
             "price": 73,
@@ -2017,7 +2017,7 @@
         },
         {
             "id": "books-1",
-            "name": "Books 1",
+            "name": "Handy Book Pair",
             "group": "Decoration",
             "category": "Books & Magazines",
             "price": 20,
@@ -2031,7 +2031,7 @@
         },
         {
             "id": "deco-desk-mag-1",
-            "name": "Magazine 1",
+            "name": "Pop Culture Mag",
             "group": "Decoration",
             "category": "Books & Magazines",
             "price": 35,
@@ -2045,7 +2045,7 @@
         },
         {
             "id": "deco-desk-mag-2",
-            "name": "Magazine 2",
+            "name": "Weekly Style Mag",
             "group": "Decoration",
             "category": "Books & Magazines",
             "price": 50,
@@ -2073,7 +2073,7 @@
         },
         {
             "id": "deco-desk-books-2",
-            "name": "Books 2",
+            "name": "Rainbow Book Row",
             "group": "Decoration",
             "category": "Books & Magazines",
             "price": 80,
@@ -2087,7 +2087,7 @@
         },
         {
             "id": "deco-desk-books-3",
-            "name": "Books 3",
+            "name": "Mixed Paperback Row",
             "group": "Decoration",
             "category": "Books & Magazines",
             "price": 95,
@@ -2115,7 +2115,7 @@
         },
         {
             "id": "deco-desk-books-4",
-            "name": "Books 4",
+            "name": "Stacked Hardcovers",
             "group": "Decoration",
             "category": "Books & Magazines",
             "price": 125,
@@ -2143,7 +2143,7 @@
         },
         {
             "id": "deco-desk-books-6",
-            "name": "Books 5",
+            "name": "Tall Book Stack",
             "group": "Decoration",
             "category": "Books & Magazines",
             "price": 155,
@@ -2157,7 +2157,7 @@
         },
         {
             "id": "deco-desk-books-7",
-            "name": "Books 6",
+            "name": "Library Book Row",
             "group": "Decoration",
             "category": "Books & Magazines",
             "price": 170,
@@ -2185,7 +2185,7 @@
         },
         {
             "id": "deco-desk-books-8",
-            "name": "Books 7",
+            "name": "Reading Pile",
             "group": "Decoration",
             "category": "Books & Magazines",
             "price": 200,
@@ -2213,7 +2213,7 @@
         },
         {
             "id": "deco-desk-cup-1",
-            "name": "Cup 1",
+            "name": "Terracotta Mug",
             "group": "Decoration",
             "category": "Desk Items",
             "price": 27,
@@ -2227,7 +2227,7 @@
         },
         {
             "id": "deco-desk-cup-2",
-            "name": "Cup 2",
+            "name": "Cobalt Mug",
             "group": "Decoration",
             "category": "Desk Items",
             "price": 39,
@@ -2241,7 +2241,7 @@
         },
         {
             "id": "deco-desk-cup-3",
-            "name": "Cup 3",
+            "name": "Ceramic Cup",
             "group": "Decoration",
             "category": "Desk Items",
             "price": 51,
@@ -2311,7 +2311,7 @@
         },
         {
             "id": "photo",
-            "name": "Photo Frame 1",
+            "name": "Classic Desk Portrait",
             "group": "Decoration",
             "category": "Photo Frames",
             "price": 30,
@@ -2325,7 +2325,7 @@
         },
         {
             "id": "deco-desk-photo-1",
-            "name": "Photo Frame 2",
+            "name": "Heritage Desk Portrait",
             "group": "Decoration",
             "category": "Photo Frames",
             "price": 45,
@@ -2339,7 +2339,7 @@
         },
         {
             "id": "deco-desk-photo-2",
-            "name": "Photo Frame 3",
+            "name": "Slate Desk Frame",
             "group": "Decoration",
             "category": "Photo Frames",
             "price": 60,
@@ -2353,7 +2353,7 @@
         },
         {
             "id": "deco-desk-photo-4",
-            "name": "Photo Frame 4",
+            "name": "Walnut Gentleman Frame",
             "group": "Decoration",
             "category": "Photo Frames",
             "price": 75,
@@ -2367,7 +2367,7 @@
         },
         {
             "id": "deco-desk-photo-5",
-            "name": "Photo Frame 5",
+            "name": "Olive Lady Frame",
             "group": "Decoration",
             "category": "Photo Frames",
             "price": 90,
@@ -2381,7 +2381,7 @@
         },
         {
             "id": "deco-desk-photo-6",
-            "name": "Photo Frame 6",
+            "name": "Studio Desk Frame",
             "group": "Decoration",
             "category": "Photo Frames",
             "price": 105,
@@ -2395,7 +2395,7 @@
         },
         {
             "id": "deco-wall-poster-1",
-            "name": "Poster 1",
+            "name": "Get Back To Work Poster",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 40,
@@ -2409,7 +2409,7 @@
         },
         {
             "id": "deco-wall-poster-2",
-            "name": "Poster 2",
+            "name": "Achieve Poster",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 65,
@@ -2423,7 +2423,7 @@
         },
         {
             "id": "deco-wall-poster-3",
-            "name": "Poster 3",
+            "name": "Profits Poster",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 90,
@@ -2437,7 +2437,7 @@
         },
         {
             "id": "deco-wall-poster-4",
-            "name": "Poster 4",
+            "name": "Product Poster",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 115,
@@ -2465,7 +2465,7 @@
         },
         {
             "id": "deco-wall-art-1",
-            "name": "Wall Art 1",
+            "name": "Mountain Dawn Print",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 165,
@@ -2479,7 +2479,7 @@
         },
         {
             "id": "deco-wall-art-2",
-            "name": "Wall Art 2",
+            "name": "Sunset Mesa Print",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 190,
@@ -2493,7 +2493,7 @@
         },
         {
             "id": "deco-wall-art-3",
-            "name": "Wall Art 3",
+            "name": "Magenta Facets Print",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 215,
@@ -2507,7 +2507,7 @@
         },
         {
             "id": "deco-wall-art-4",
-            "name": "Wall Art 4",
+            "name": "Prism Rainbow Print",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 240,
@@ -2521,7 +2521,7 @@
         },
         {
             "id": "deco-wall-art-5",
-            "name": "Wall Art 5",
+            "name": "Neon Dusk Print",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 265,
@@ -2535,7 +2535,7 @@
         },
         {
             "id": "deco-wall-art-6",
-            "name": "Wall Art 6",
+            "name": "Starburst Print",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 290,
@@ -2549,7 +2549,7 @@
         },
         {
             "id": "deco-wall-art-7",
-            "name": "Wall Art 7",
+            "name": "Lion Portrait Print",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 315,
@@ -2563,7 +2563,7 @@
         },
         {
             "id": "deco-wall-frame-1",
-            "name": "Framed Art 1",
+            "name": "Black Canvas Panel",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 340,
@@ -2577,7 +2577,7 @@
         },
         {
             "id": "deco-wall-frame-2",
-            "name": "Framed Art 2",
+            "name": "Charcoal Frame",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 365,
@@ -2591,7 +2591,7 @@
         },
         {
             "id": "deco-wall-frame-3",
-            "name": "Framed Art 3",
+            "name": "Burlap Frame",
             "group": "Decoration",
             "category": "Wall Art",
             "price": 390,
@@ -2605,7 +2605,7 @@
         },
         {
             "id": "deco-wall-photo-1",
-            "name": "Wall Photo 1",
+            "name": "Heritage Wall Portrait",
             "group": "Decoration",
             "category": "Wall Photos",
             "price": 35,
@@ -2619,7 +2619,7 @@
         },
         {
             "id": "deco-wall-photo-2",
-            "name": "Wall Photo 2",
+            "name": "Slate Wall Frame",
             "group": "Decoration",
             "category": "Wall Photos",
             "price": 55,
@@ -2633,7 +2633,7 @@
         },
         {
             "id": "deco-wall-photo-4",
-            "name": "Wall Photo 3",
+            "name": "Walnut Gentleman Portrait",
             "group": "Decoration",
             "category": "Wall Photos",
             "price": 75,
@@ -2647,7 +2647,7 @@
         },
         {
             "id": "deco-wall-photo-5",
-            "name": "Wall Photo 4",
+            "name": "Olive Lady Portrait",
             "group": "Decoration",
             "category": "Wall Photos",
             "price": 95,
@@ -2661,7 +2661,7 @@
         },
         {
             "id": "deco-wall-photo-6",
-            "name": "Wall Photo 5",
+            "name": "Studio Wall Frame",
             "group": "Decoration",
             "category": "Wall Photos",
             "price": 115,
@@ -2731,7 +2731,7 @@
         },
         {
             "id": "store-wall-1",
-            "name": "Wall Shelf 1",
+            "name": "Black Floating Shelves",
             "group": "Decoration",
             "category": "Boards & Wall Items",
             "price": 80,
@@ -2759,7 +2759,7 @@
         },
         {
             "id": "store-wall-2",
-            "name": "Wall Shelf 2",
+            "name": "Wooden Plank Shelves",
             "group": "Decoration",
             "category": "Boards & Wall Items",
             "price": 140,
@@ -2787,7 +2787,7 @@
         },
         {
             "id": "store-wall-3",
-            "name": "Wall Shelf 3",
+            "name": "Slim Ledge Shelf",
             "group": "Decoration",
             "category": "Boards & Wall Items",
             "price": 200,
