@@ -16,12 +16,13 @@ export default function Shop() {
   const locked = wiki.props.filter(p => p.demoLocked).length
   return <>
     <h1>{tr('Shop & Build', 'Shop & Build')}</h1>
-    <p className="lead">{tr(`${wiki.props.length} items, bought with Cash and placed in your room in Build mode. Some need Fame first (Fame is a requirement, not spent).`, `${wiki.props.length} item, dibeli dengan Cash dan ditaruh di ruanganmu lewat Build mode. Sebagian butuh Fame dulu (Fame hanya syarat, tidak terpakai).`)}</p>
-    <h2>{tr('Build mode', 'Build mode')}</h2>
+    <p className="lead">{tr(`${wiki.props.length} items, bought with Cash and placed in your room from the Inventory (key I). Some need Fame first (Fame is a requirement, not spent).`, `${wiki.props.length} item, dibeli dengan Cash dan ditaruh di ruanganmu lewat Inventory (tombol I). Sebagian butuh Fame dulu (Fame hanya syarat, tidak terpakai).`)}</p>
+    <h2>{tr('Inventory', 'Inventory')}</h2>
     <ul className="bullets">
       <li>{tr(`The room is ${wiki.rules.roomMetres} × ${wiki.rules.roomMetres} m, a floor grid of ${wiki.rules.roomTiles} × ${wiki.rules.roomTiles} tiles of 0.5 m, plus wall spots and small props that sit on desks and shelves. A piece shows green where it fits and red where it does not.`, `Ruangan berukuran ${wiki.rules.roomMetres} × ${wiki.rules.roomMetres} m, grid lantai ${wiki.rules.roomTiles} × ${wiki.rules.roomTiles} tile 0,5 m, ditambah spot dinding dan prop kecil yang diletakkan di meja dan rak. Prop berwarna hijau di tempat yang muat dan merah di tempat yang tidak.`)}</li>
       <li>{tr('A placed prop can be moved, turned, stored in your inventory or sold for half its price. Mood comes from every prop in the room; Productivity from what your character works with (a computer and what is connected to it).', 'Prop yang sudah ditaruh bisa dipindah, diputar, disimpan di inventory atau dijual setengah harga. Mood datang dari semua prop di ruangan; Productivity dari yang dipakai karakter untuk bekerja (komputer dan yang tersambung).')}</li>
       <li>{tr('The starting desk, chair and laptop can be moved and stored but not sold. A second copy you buy can be sold.', 'Meja, kursi dan laptop awal bisa dipindah dan disimpan tetapi tidak bisa dijual. Salinan kedua yang kamu beli bisa dijual.')}</li>
+      <li>{tr('The Inventory (backpack button, key I) is where bought and stored props wait and are placed. Walls, windows and doors are a separate menu, Build (hammer button, key B): see How to play.', 'Inventory (tombol tas, tombol I) adalah tempat prop yang dibeli dan disimpan menunggu untuk ditaruh. Dinding, jendela dan pintu ada di menu terpisah, Build (tombol palu, tombol B): lihat Cara main.')}</li>
       <li>{tr('A desktop computer works once its CPU is linked to a monitor and a keyboard; a laptop works on its own.', 'Komputer desktop bisa dipakai setelah CPU-nya tersambung ke monitor dan keyboard; laptop bisa langsung dipakai.')}</li>
     </ul>
     <h2>{tr('Catalog', 'Katalog')}</h2>

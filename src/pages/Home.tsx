@@ -12,7 +12,7 @@ export default function Home() {
     ['/how-to-play', 'How to play', 'Cara main', wiki.icons.job, 'The daily loop, Energy, Mood, Productivity, time and keys.', 'Alur harian, Energy, Mood, Productivity, waktu dan tombol.'],
     ['/learn', 'Learn', 'Learn', wiki.icons.learn, 'Lessons that turn study hours into EXP and skill levels.', 'Lesson yang mengubah jam belajar menjadi EXP dan level skill.'],
     ['/projects', 'Projects', 'Projects', wiki.icons.projects, 'Jobs to accept, work on at the desk and deliver on time.', 'Job yang diterima, dikerjakan di meja dan diantar tepat waktu.'],
-    ['/shop', 'Shop & Build', 'Shop & Build', wiki.icons.shop, `${wiki.props.length} items to buy, place, store or sell.`, `${wiki.props.length} item untuk dibeli, ditaruh, disimpan atau dijual.`],
+    ['/shop', 'Shop & Inventory', 'Shop & Inventory', wiki.icons.shop, `${wiki.props.length} items to buy, place, store or sell.`, `${wiki.props.length} item untuk dibeli, ditaruh, disimpan atau dijual.`],
     ['/missions', 'Missions & Achievements', 'Misi & Achievement', wiki.icons.missions, 'Goals that pay Cash and Fame, and long milestones.', 'Target yang memberi Cash dan Fame, serta pencapaian jangka panjang.'],
     ['/coworkers', 'Coworkers', 'Coworker', wiki.icons.coworker, 'Hiring help: the next phase of the game.', 'Merekrut rekan kerja: fase berikutnya dari game.'],
   ]
@@ -30,7 +30,7 @@ export default function Home() {
       <section>
         <h2>{tr('Your first day', 'Hari pertamamu')}</h2>
         <ol className="bullets">
-          <li>{tr('The room starts empty with your character in it. Build mode opens by itself: place the starting desk, chair and laptop from your storage.', 'Ruangan dimulai kosong dengan karaktermu. Build mode terbuka sendiri: taruh meja, kursi dan laptop awal dari storage.')}</li>
+          <li>{tr('The room starts empty with your character in it. The Inventory opens by itself: place the starting desk, chair and laptop from your storage.', 'Ruangan dimulai kosong dengan karaktermu. Inventory terbuka sendiri: taruh meja, kursi dan laptop awal dari storage.')}</li>
           <li>{tr('Open Projects and accept a job you have the level for. It goes into the job slot.', 'Buka Projects dan terima job yang levelnya cukup. Job masuk ke slot job.')}</li>
           <li>{tr('Right-click the laptop or the chair and choose Work. The job only moves while your character works at the desk.', 'Klik kanan laptop atau kursi lalu pilih Work. Job hanya berjalan saat karaktermu bekerja di meja.')}</li>
           <li>{tr('Finish before the deadline for full pay. Rest on a seat when Energy runs low.', 'Selesaikan sebelum deadline untuk bayaran penuh. Istirahat di kursi saat Energy menipis.')}</li>

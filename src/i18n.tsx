@@ -13,14 +13,14 @@ const META: Record<Lang, { title: string; description: string; ogDescription: st
   en: {
     title: 'WorkHero Wiki — Idle Management: Learn, Projects & Build',
     description:
-      'Guide to WorkHero: Idle Management — lessons, jobs, Energy, Mood and Productivity, the Shop and Build mode, missions and achievements, in English and Indonesian.',
+      'Guide to WorkHero: Idle Management — lessons, jobs, Energy, Mood and Productivity, the Shop, the Inventory and Build, missions and achievements, in English and Indonesian.',
     ogDescription:
       'WorkHero: Idle Management guide — learn skills, take jobs, work at your desk and build your room. English & Indonesian.',
   },
   id: {
     title: 'WorkHero Wiki — Idle Management: Learn, Projects & Build',
     description:
-      'Panduan WorkHero: Idle Management — lesson, job, Energy, Mood dan Productivity, Shop dan Build mode, misi dan achievement, dalam bahasa Indonesia dan Inggris.',
+      'Panduan WorkHero: Idle Management — lesson, job, Energy, Mood dan Productivity, Shop, Inventory dan Build, misi dan achievement, dalam bahasa Indonesia dan Inggris.',
     ogDescription:
       'Panduan WorkHero: Idle Management — belajar skill, ambil job, kerja di meja dan bangun ruanganmu. Bahasa Indonesia & Inggris.',
   },

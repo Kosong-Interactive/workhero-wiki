@@ -8,9 +8,9 @@ export default function HowToPlay() {
   const r = wiki.rules
   const keys: [string, string, string][] = [
     ['Space', 'Pause', 'Pause'], ['1 / 2', 'Normal speed / fast speed (x' + r.fastSpeed + ')', 'Kecepatan normal / cepat (x' + r.fastSpeed + ')'],
-    ['B', 'Build mode', 'Build mode'], ['S', 'Shop', 'Shop'], ['P', 'Projects', 'Projects'], ['L', 'Learn', 'Learn'],
+    ['B', 'Build: walls, windows and doors', 'Build: dinding, jendela dan pintu'], ['I', 'Inventory: place, move and store props', 'Inventory: taruh, pindah dan simpan prop'], ['S', 'Shop', 'Shop'], ['P', 'Projects', 'Projects'], ['L', 'Learn', 'Learn'],
     ['J', 'The job slot', 'Slot job'], ['T', 'The lesson slot', 'Slot lesson'], ['M', 'Missions', 'Misi'], ['A', 'Achievements', 'Achievement'],
-    ['R', 'Turn the wall piece (Build mode)', 'Putar potongan dinding (Build mode)'], ['O', 'Settings', 'Settings'], ['+ / -', 'Zoom', 'Zoom'], ['Esc', 'Close the open panel', 'Tutup panel yang terbuka'],
+    ['R', 'Turn the wall piece (Build)', 'Putar potongan dinding (Build)'], ['O', 'Settings', 'Settings'], ['+ / -', 'Zoom', 'Zoom'], ['Esc', 'Close the open panel', 'Tutup panel yang terbuka'],
   ]
   return <>
     <h1>{tr('How to play', 'Cara main')}</h1>
@@ -21,6 +21,7 @@ export default function HowToPlay() {
     <p>{tr('Right-click the room: Walk here, Rest, Work > and Learn > on a computer or chair, and Stand up. Work moves the job in the job slot; Learn counts study hours for the lesson in the lesson slot. Nothing moves while the character does something else.', 'Klik kanan ruangan: Walk here, Rest, Work > dan Learn > di komputer atau kursi, serta Stand up. Work menjalankan job di slot job; Learn menghitung jam belajar untuk lesson di slot lesson. Tidak ada yang berjalan saat karakter melakukan hal lain.')}</p>
 
     <h2>{tr('Building walls', 'Membangun dinding')}</h2>
+    <p>{tr('Build and the Inventory are two separate menus. The Inventory (backpack button, key I) is where you place, move and store the props you bought in the Shop. Build (hammer button, key B) is for the room itself: walls, windows and doors.', 'Build dan Inventory adalah dua menu terpisah. Inventory (tombol tas, tombol I) adalah tempat menaruh, memindah dan menyimpan prop yang dibeli di Shop. Build (tombol palu, tombol B) untuk ruangannya sendiri: dinding, jendela dan pintu.')}</p>
     <p>{tr('Press B (the hammer button) to build walls, windows and doors in the room. The card has three tabs (Walls, Windows, Doors) with several styles and colours each; a wall piece is 2.5 m long and costs Cash (about 25 for a wall, 30 for a window, 40 for a door; brick and wide windows cost a little more). Click or drag on the floor to build a run of pieces, and press R to turn the piece in 45° steps. The piece shows as a ghost, green where it fits and red where it does not (a prop in the way, outside the room, or not enough Cash). Built walls block walking and props.', 'Tekan B (tombol palu) untuk membangun dinding, jendela dan pintu di ruangan. Kartunya punya tiga tab (Walls, Windows, Doors) dengan beberapa gaya dan warna; satu potongan dinding panjangnya 2,5 m dan harganya Cash (sekitar 25 untuk dinding, 30 jendela, 40 pintu; bata dan jendela lebar sedikit lebih mahal). Klik atau drag di lantai untuk membangun deretan potongan, dan tekan R untuk memutarnya per 45°. Potongan tampil sebagai ghost, hijau kalau muat dan merah kalau tidak (ada prop, di luar ruangan, atau Cash kurang). Dinding yang dibangun menghalangi jalan dan prop.')}</p>
     <ul>
       <li>{tr('Window and Door tools turn a plain wall piece you built into a window or door. A door is two tiles wide: your character needs one to reach a desk behind a wall, and nothing warns you if you forget.', 'Alat Window dan Door mengubah potongan dinding polos yang kamu bangun menjadi jendela atau pintu. Pintu selebar dua tile: karakter butuh pintu untuk mencapai meja di balik dinding, dan tidak ada peringatan kalau kamu lupa.')}</li>
@@ -39,7 +40,7 @@ export default function HowToPlay() {
     </tbody></table></div>
 
     <h2>{tr('Time', 'Waktu')}</h2>
-    <p>{tr(`One game hour is ${r.realSecondsPerGameHour} real seconds. The HUD has Pause, x1 and x${r.fastSpeed}. Pause stops the whole room; Build mode still works while paused. No time passes while the game is closed: you come back to the same hour, with the same job and lesson.`, `Satu jam di game sama dengan ${r.realSecondsPerGameHour} detik nyata. HUD punya Pause, x1 dan x${r.fastSpeed}. Pause menghentikan seluruh ruangan; Build mode tetap bisa dipakai saat pause. Waktu tidak berjalan saat game ditutup: kamu kembali ke jam yang sama, dengan job dan lesson yang sama.`)}</p>
+    <p>{tr(`One game hour is ${r.realSecondsPerGameHour} real seconds. The HUD has Pause, x1 and x${r.fastSpeed}. Pause stops the whole room; Build and the Inventory still work while paused. No time passes while the game is closed: you come back to the same hour, with the same job and lesson.`, `Satu jam di game sama dengan ${r.realSecondsPerGameHour} detik nyata. HUD punya Pause, x1 dan x${r.fastSpeed}. Pause menghentikan seluruh ruangan; Build dan Inventory tetap bisa dipakai saat pause. Waktu tidak berjalan saat game ditutup: kamu kembali ke jam yang sama, dengan job dan lesson yang sama.`)}</p>
 
     <h2>{tr('Saves and profiles', 'Save dan profil')}</h2>
     <p>{tr('Three profile slots. Continue picks a profile; New Game starts in a free slot, or replaces a used one after you type its name. The game saves by itself. Settings has Back to title.', 'Tiga slot profil. Continue memilih profil; New Game mulai di slot kosong, atau mengganti slot terpakai setelah kamu mengetik namanya. Game menyimpan sendiri. Settings punya Back to title.')}</p>
