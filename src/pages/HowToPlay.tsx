@@ -10,7 +10,7 @@ export default function HowToPlay() {
     ['Space', 'Pause', 'Pause'], ['1 / 2', 'Normal speed / fast speed (x' + r.fastSpeed + ')', 'Kecepatan normal / cepat (x' + r.fastSpeed + ')'],
     ['B', 'Build mode', 'Build mode'], ['S', 'Shop', 'Shop'], ['P', 'Projects', 'Projects'], ['L', 'Learn', 'Learn'],
     ['J', 'The job slot', 'Slot job'], ['T', 'The lesson slot', 'Slot lesson'], ['M', 'Missions', 'Misi'], ['A', 'Achievements', 'Achievement'],
-    ['O', 'Settings', 'Settings'], ['+ / -', 'Zoom', 'Zoom'], ['Esc', 'Close the open panel', 'Tutup panel yang terbuka'],
+    ['R', 'Turn the wall piece (Build mode)', 'Putar potongan dinding (Build mode)'], ['O', 'Settings', 'Settings'], ['+ / -', 'Zoom', 'Zoom'], ['Esc', 'Close the open panel', 'Tutup panel yang terbuka'],
   ]
   return <>
     <h1>{tr('How to play', 'Cara main')}</h1>
@@ -19,6 +19,15 @@ export default function HowToPlay() {
 
     <h2>{tr('Telling your character what to do', 'Memberi perintah ke karakter')}</h2>
     <p>{tr('Right-click the room: Walk here, Rest, Work > and Learn > on a computer or chair, and Stand up. Work moves the job in the job slot; Learn counts study hours for the lesson in the lesson slot. Nothing moves while the character does something else.', 'Klik kanan ruangan: Walk here, Rest, Work > dan Learn > di komputer atau kursi, serta Stand up. Work menjalankan job di slot job; Learn menghitung jam belajar untuk lesson di slot lesson. Tidak ada yang berjalan saat karakter melakukan hal lain.')}</p>
+
+    <h2>{tr('Building walls', 'Membangun dinding')}</h2>
+    <p>{tr('Press B (the hammer button) to build walls, windows and doors in the room. The card has three tabs (Walls, Windows, Doors) with several styles and colours each; a wall piece is 2.5 m long and costs Cash (about 25 for a wall, 30 for a window, 40 for a door; brick and wide windows cost a little more). Click or drag on the floor to build a run of pieces, and press R to turn the piece in 45° steps. The piece shows as a ghost, green where it fits and red where it does not (a prop in the way, outside the room, or not enough Cash). Built walls block walking and props.', 'Tekan B (tombol palu) untuk membangun dinding, jendela dan pintu di ruangan. Kartunya punya tiga tab (Walls, Windows, Doors) dengan beberapa gaya dan warna; satu potongan dinding panjangnya 2,5 m dan harganya Cash (sekitar 25 untuk dinding, 30 jendela, 40 pintu; bata dan jendela lebar sedikit lebih mahal). Klik atau drag di lantai untuk membangun deretan potongan, dan tekan R untuk memutarnya per 45°. Potongan tampil sebagai ghost, hijau kalau muat dan merah kalau tidak (ada prop, di luar ruangan, atau Cash kurang). Dinding yang dibangun menghalangi jalan dan prop.')}</p>
+    <ul>
+      <li>{tr('Window and Door tools turn a plain wall piece you built into a window or door. A door is two tiles wide: your character needs one to reach a desk behind a wall, and nothing warns you if you forget.', 'Alat Window dan Door mengubah potongan dinding polos yang kamu bangun menjadi jendela atau pintu. Pintu selebar dua tile: karakter butuh pintu untuk mencapai meja di balik dinding, dan tidak ada peringatan kalau kamu lupa.')}</li>
+      <li>{tr('Grab picks a built wall, window or door up (it is outlined as a box) and puts it down somewhere else for free, keeping its style. Right click or Esc puts it back.', 'Grab mengambil dinding, jendela atau pintu yang sudah dibangun (diberi outline kotak) dan menaruhnya di tempat lain gratis, dengan gaya yang sama. Klik kanan atau Esc mengembalikannya.')}</li>
+      <li>{tr('Bulldoze removes a piece and refunds half its price.', 'Bulldoze menghapus potongan dan mengembalikan setengah harganya.')}</li>
+      <li>{tr('Walls between the camera and your character drop to a low height as the character walks into the room, so you can always see them; while the Build card is open every wall stays full height. Hold the right mouse button and drag left or right to turn the view.', 'Dinding yang berada di antara kamera dan karakter turun jadi rendah saat karakter masuk ke ruangan, jadi karakter selalu terlihat; selama kartu Build terbuka semua dinding tetap penuh. Tahan klik kanan dan geser kiri atau kanan untuk memutar tampilan.')}</li>
+    </ul>
 
     <h2>{tr('Stats', 'Stat')}</h2>
     <div className="table-wrap"><table><thead><tr><th>Stat</th><th>{tr('Comes from', 'Berasal dari')}</th><th>{tr('Does', 'Fungsi')}</th></tr></thead><tbody>
