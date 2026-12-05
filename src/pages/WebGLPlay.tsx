@@ -12,6 +12,9 @@ export default function WebGLPlay() {
   const [failed, setFailed] = useState(false)
   const [slow, setSlow] = useState(false)
   const [installPrompt, setInstallPrompt] = useState<InstallPrompt | null>(null)
+  // A phone or tablet (no hover, a finger as the main pointer) cannot use the room's tools yet: they need a mouse and keyboard.
+  const [touchOnly] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(hover: none) and (pointer: coarse)').matches)
+  const [noticeClosed, setNoticeClosed] = useState(false)
   // A browser offers to install only the top page, never an iframe: while the game plays here the page points at the game's own manifest, so
   // the install prompt installs the game (opening /workhero-html full screen) instead of the wiki.
   useEffect(() => {
@@ -55,6 +58,10 @@ export default function WebGLPlay() {
   }
   return <div className="webgl-player">
     <h1 className="webgl-sr-only">WorkHero</h1>
+    {touchOnly && !noticeClosed && <div className="webgl-notice" role="note">
+      <p>{tr('WorkHero can only be played in a desktop browser for now. On a phone or tablet, building and placing items does not work yet, because it needs a mouse and keyboard.', 'WorkHero saat ini hanya bisa dimainkan di browser desktop. Di HP atau tablet, membangun dan menaruh item belum bisa dipakai karena butuh mouse dan keyboard.')}</p>
+      <button type="button" onClick={() => setNoticeClosed(true)}>{tr('Play anyway', 'Tetap main')}</button>
+    </div>}
     <div className="webgl-stage" aria-busy={loading}>
     <iframe key={attempt} ref={frame} className="webgl-frame" src="/workhero-html/index.html" title={tr('Play WorkHero', 'Main WorkHero')}
       allow="autoplay; fullscreen" allowFullScreen />
