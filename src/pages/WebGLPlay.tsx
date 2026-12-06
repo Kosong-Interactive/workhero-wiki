@@ -5,7 +5,20 @@ interface InstallPrompt extends Event { prompt(): Promise<void> }
 
 export default function WebGLPlay({ version }: { version: string | null }) {
   const gamePath = '/workhero-html/index.html'
-  const gameUrl = version ? gamePath + '?' + new URLSearchParams({ v: version }) : gamePath
+  // Without ?v= the game would ask for its files with the fixed product version and the browser would keep an old build: the build's own GUID.txt changes every build, so it is the default version.
+  const [build, setBuild] = useState<string | null>(version)
+  const [buildKnown, setBuildKnown] = useState(version !== null || typeof window === 'undefined')
+  useEffect(() => {
+    if (version !== null) return
+    let cancelled = false
+    fetch('/workhero-html/GUID.txt', { cache: 'no-store' })
+      .then(r => (r.ok ? r.text() : ''))
+      .then(text => { if (!cancelled) setBuild(text.trim() || null) })
+      .catch(() => {})
+      .finally(() => { if (!cancelled) setBuildKnown(true) })
+    return () => { cancelled = true }
+  }, [version])
+  const gameUrl = build ? gamePath + '?' + new URLSearchParams({ v: build }) : gamePath
   const { tr } = useLang()
   const frame = useRef<HTMLIFrameElement>(null)
   const [attempt, setAttempt] = useState(0)
@@ -65,8 +78,8 @@ export default function WebGLPlay({ version }: { version: string | null }) {
       <button type="button" onClick={() => setNoticeClosed(true)}>{tr('Play anyway', 'Tetap main')}</button>
     </div>}
     <div className="webgl-stage" aria-busy={loading}>
-    <iframe key={attempt} ref={frame} className="webgl-frame" src={gameUrl} title={tr('Play WorkHero', 'Main WorkHero')}
-      allow="autoplay; fullscreen" allowFullScreen />
+    {buildKnown && <iframe key={attempt} ref={frame} className="webgl-frame" src={gameUrl} title={tr('Play WorkHero', 'Main WorkHero')}
+      allow="autoplay; fullscreen" allowFullScreen />}
     {loading && <div className="webgl-loading">
       <section className="shop-card webgl-loading-card">
         <img src="/workhero-title.png" alt="WorkHero" />
