@@ -3,7 +3,9 @@ import { useLang } from '../i18n'
 
 interface InstallPrompt extends Event { prompt(): Promise<void> }
 
-export default function WebGLPlay() {
+export default function WebGLPlay({ version }: { version: string | null }) {
+  const gamePath = '/workhero-html/index.html'
+  const gameUrl = version ? gamePath + '?' + new URLSearchParams({ v: version }) : gamePath
   const { tr } = useLang()
   const frame = useRef<HTMLIFrameElement>(null)
   const [attempt, setAttempt] = useState(0)
@@ -63,7 +65,7 @@ export default function WebGLPlay() {
       <button type="button" onClick={() => setNoticeClosed(true)}>{tr('Play anyway', 'Tetap main')}</button>
     </div>}
     <div className="webgl-stage" aria-busy={loading}>
-    <iframe key={attempt} ref={frame} className="webgl-frame" src="/workhero-html/index.html" title={tr('Play WorkHero', 'Main WorkHero')}
+    <iframe key={attempt} ref={frame} className="webgl-frame" src={gameUrl} title={tr('Play WorkHero', 'Main WorkHero')}
       allow="autoplay; fullscreen" allowFullScreen />
     {loading && <div className="webgl-loading">
       <section className="shop-card webgl-loading-card">

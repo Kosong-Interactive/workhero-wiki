@@ -71,6 +71,9 @@ try {
       if (route === '/projects') assert.equal((html.match(/<tr>/g) ?? []).length, 1 + 4 + 1 + wiki.jobs.length, 'late table and every job')
     }
   }
+  const versionedGame = renderToStaticMarkup(createElement(StaticRouter, { location: '/play/webgl?v=0.0.1' },
+    createElement(LangProvider, null, createElement(App))))
+  assert.match(versionedGame, /src="\/workhero-html\/index\.html\?v=0\.0\.1"/)
   delete globalThis.localStorage
   console.log(`Passed: rules, ${wiki.props.length} Shop items, demo locks, assets, and ${routes.length * 2} bilingual route renders.`)
 } finally {

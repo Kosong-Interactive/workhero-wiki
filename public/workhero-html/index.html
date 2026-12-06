@@ -104,7 +104,6 @@
     <div id="unity-container">
       <canvas id="unity-canvas" width=960 height=540 tabindex="-1"></canvas>
     </div>
-    <script src="Build/workhero-html.loader.js"></script>
     <script>
       // Prevent iOS Safari rubber-band scroll / pinch-zoom from fighting the game canvas.
       document.addEventListener('touchmove', function (event) {
@@ -135,9 +134,7 @@
           window.parent.postMessage({ type: 'workhero-load', status: status, progress: progress || 0 }, window.location.origin);
         }
       }
-      reportLoading('loading', 0);
-      if (typeof createUnityInstance !== 'function') reportLoading('error', 0);
-      else createUnityInstance(document.querySelector("#unity-canvas"), {
+      const config = {
         arguments: [],
         dataUrl: "Build/workhero-html.data.unityweb",
         frameworkUrl: "Build/workhero-html.framework.js.unityweb",
@@ -146,21 +143,44 @@
         companyName: "Kosong Interactive",
         productName: "Workhero",
         productVersion: "0.1.0",
-        // Phones report a pixel ratio of 3 (iPhone) or more, so the game drew every physical pixel: 3D, bloom and colour grading included.
-        // Capped at 2 it draws about 56% fewer pixels there and stays sharp; desktops (1 or 2) are unchanged.
+        // Cap high-DPI rendering at 2 to limit the number of pixels drawn on phones.
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-        // matchWebGLToCanvasSize defaults to true — the canvas's CSS size (100%/100% above)
-        // drives Unity's internal render resolution, so resize/orientation changes on both
-        // desktop and mobile browsers are picked up automatically without extra JS.
-      }, function (progress) { reportLoading('loading', progress); }).then((unityInstance) => {
-        // Exposed so the audio-unlock listener above can reach the WebAudio context.
-        window.unityInstance = unityInstance;
-        reportLoading('ready', 1);
-      }).catch((message) => {
+      };
+
+      const buildVersion = new URLSearchParams(window.location.search).get("v") || config.productVersion;
+      function versionedBuildUrl(path) {
+        const url = new URL(path, window.location.href);
+        url.searchParams.set("v", buildVersion);
+        return url.href;
+      }
+
+      function loadFailed(message) {
         reportLoading('error', 0);
         if (window.parent === window) alert(message);
         console.error(message);
-      });
+      }
+
+      for (const key of ["dataUrl", "frameworkUrl", "workerUrl", "codeUrl", "symbolsUrl"]) {
+        if (config[key]) config[key] = versionedBuildUrl(config[key]);
+      }
+      reportLoading('loading', 0);
+      const loader = document.createElement("script");
+      loader.src = versionedBuildUrl("Build/workhero-html.loader.js");
+      loader.onerror = () => loadFailed("Could not load the Unity loader.");
+      loader.onload = () => {
+        if (typeof createUnityInstance !== 'function') {
+          loadFailed("The Unity loader did not start.");
+          return;
+        }
+
+        createUnityInstance(document.querySelector("#unity-canvas"), config,
+          (progress) => reportLoading('loading', progress)).then((unityInstance) => {
+          // Exposed so the audio-unlock listener above can reach the WebAudio context.
+          window.unityInstance = unityInstance;
+          reportLoading('ready', 1);
+        }).catch(loadFailed);
+      };
+      document.body.appendChild(loader);
     </script>
   </body>
 </html>

@@ -14,7 +14,7 @@ import Coworkers from './pages/Coworkers'
 
 export default function App() {
   const { lang, setLang, tr } = useLang()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   const links: [string, string][] = [
     ['/', tr('Home', 'Beranda')],
@@ -25,7 +25,10 @@ export default function App() {
     ['/missions', tr('Missions', 'Misi')],
     ['/coworkers', tr('Coworkers', 'Coworker')],
   ]
-  if (pathname.replace(/\/+$/, '') === '/play/webgl') return <WebGLPlay />
+  if (pathname.replace(/\/+$/, '') === '/play/webgl') {
+    const version = new URLSearchParams(search).get('v')
+    return <WebGLPlay key={version} version={version} />
+  }
   return <>
     <header className="topbar">
       <NavLink to="/" className="brand"><img src="/workhero-title.png" alt="WorkHero" /><span>Wiki</span></NavLink>
