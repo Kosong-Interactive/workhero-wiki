@@ -8,74 +8,50 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server.js'
 import { createServer } from 'vite'
 
-// WorkHero: Idle Management (2026-12-02). The data comes from the game (Unity menu Workhero/Wiki/Export Idle Management Data).
 const root = fileURLToPath(new URL('../', import.meta.url))
-const wiki = JSON.parse(readFileSync(resolve(root, 'src/data/idle-management.json'), 'utf8'))
+const read = file => readFileSync(resolve(root, file), 'utf8')
+const oldGame = /work\s?hero(?!-html)/i
 const server = await createServer({ root, server: { middlewareMode: true, hmr: { server: createHttpServer() } }, appType: 'custom' })
 try {
-  assert.equal(wiki.game, 'WorkHero: Idle Management')
-  const r = wiki.rules
-  assert.equal(r.realSecondsPerGameHour, 60)
-  assert.equal(r.fastSpeed, 5)
-  assert.equal(r.startingCash, 100)
-  assert.deepEqual([r.workDrainPerHour, r.learnDrainPerHour, r.restPerHour, r.idleRestPerHour, r.slowBelow], [10, 5, 20, 10, 10])
-  assert.deepEqual([r.demoFameCap, r.demoSkillCap], [10, 5])
-  assert.equal(wiki.props.length, 248, 'one entry per Shop listing')
-  assert.equal(new Set(wiki.props.map(p => p.id)).size, wiki.props.length)
-  assert.equal(wiki.props.filter(p => p.demoLocked).length, 142, '96 picks and everything over 10 Fame')
-  assert.ok(wiki.props.filter(p => p.fame > 10).every(p => p.demoLocked), 'over the Fame cap is locked in the demo')
-  assert.equal(wiki.jobs.length, 30)
-  assert.ok(wiki.jobs.every(j => j.demoLocked === j.requiredLevel > 5))
-  assert.equal(wiki.lessons.length, 9)
-  assert.equal(wiki.missions.length, 12)
-  assert.ok(wiki.missions.every(m => m.cash + m.fame > 0), 'every mission pays something')
-  assert.equal(wiki.achievements.length, 10)
-  assert.deepEqual(wiki.achievements.filter(a => a.demoLocked).map(a => a.id).sort(), ['master', 'rich', 'scholar', 'workaholic'])
-  function checkAssets(value) {
-    if (typeof value === 'string' && value.startsWith('/icons/')) {
-      assert.ok(existsSync(resolve(root, 'public', value.slice(1))), `Missing asset: ${value}`)
-    } else if (Array.isArray(value)) value.forEach(checkAssets)
-    else if (value && typeof value === 'object') Object.values(value).forEach(checkAssets)
-  }
-  checkAssets(wiki)
-  assert.ok(wiki.props.every(p => p.icon), 'every Shop item has its picture')
-
   const { default: App } = await server.ssrLoadModule('/src/App.tsx')
-  const { LangProvider } = await server.ssrLoadModule('/src/i18n.tsx')
-  const { PLAY_URL, GAME_PLAYABLE } = await server.ssrLoadModule('/src/config.ts')
-  const routes = ['/', '/play', '/play/webgl', '/how-to-play', '/learn', '/projects', '/shop', '/missions', '/coworkers']
-  for (const lang of ['en', 'id']) {
-    globalThis.localStorage = { getItem: () => lang }
-    for (const route of routes) {
-      const html = renderToStaticMarkup(createElement(StaticRouter, { location: route },
-        createElement(LangProvider, null, createElement(App))))
-      assert.match(html, /<h1[ >]/, `${lang} ${route}: missing title`)
-      assert.doesNotMatch(html, /ECash|Ascend|Promote|Core Stat|Gear &amp; Bag|NaN|Infinity|undefined/, `${lang} ${route}: stale or invalid content`)
-      assert.equal((html.match(/href="\/play"/g) ?? []).length, route === '/' ? 2 : route === '/play/webgl' ? 0 : 1, `${lang} ${route}: Play buttons use the platform picker`)
-      if (route === '/play/webgl') {
-        assert.match(html, /src="\/workhero-html\/index.html"/)
-        assert.doesNotMatch(html, /class="topbar"|class="wiki-footer"/)
-      }
-      if (route === '/play') {
-        assert.match(html, /Unity WebGL/)
-        if (GAME_PLAYABLE) assert.ok(html.includes(`href="${PLAY_URL}"`), 'WebGL opens the internal game page')
-        assert.match(html, /PC · Steam/)
-        assert.doesNotMatch(html, /Android|APK/, 'the game targets Steam, not Android (user, 2026-12-02)')
-      }
-      if (route === '/shop') {
-        assert.match(html, /Not available on Demo/)
-        assert.equal((html.match(/class="product-card/g) ?? []).length, wiki.props.length, "every item is listed, none hidden")
-      }
-      if (route === '/coworkers') assert.match(html, /404/)
-      if (route === '/how-to-play') assert.match(html, lang === 'en' ? /No time passes while the game is closed/ : /Waktu tidak berjalan saat game ditutup/)
-      if (route === '/projects') assert.equal((html.match(/<tr>/g) ?? []).length, 1 + 4 + 1 + wiki.jobs.length, 'late table and every job')
-    }
+  const page = location => renderToStaticMarkup(createElement(StaticRouter, { location }, createElement(App)))
+
+  const home = page('/')
+  assert.equal((home.match(/href="\/play"/g) ?? []).length, 1, 'Home has exactly one Play link')
+  assert.match(home, /<h1>.*alt="Comfinette"/)
+  assert.match(home, /This is a demo/)
+  assert.doesNotMatch(home, /\bfree\b/i, 'the page says demo, not free (user, 2026-12-26)')
+  assert.doesNotMatch(home, oldGame)
+
+  assert.match(home, /Save to desktop/)
+  const site = JSON.parse(read('public/site.webmanifest'))
+  assert.deepEqual([site.start_url, site.display, site.orientation], ['/play', 'standalone', 'landscape'], 'the saved app opens the game in landscape')
+  const { installSteps } = await server.ssrLoadModule('/src/install.ts')
+  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) '
+  assert.match(installSteps(mac + 'Version/18.0 Safari/605.1.15', false).text, /Add to Dock/)
+  assert.match(installSteps(mac + 'Version/18.0 Safari/605.1.15', true).text, /Add to Home Screen/, 'an iPad says it is a Mac')
+  assert.match(installSteps(mac + 'Chrome/140.0 Safari/537.36', false).text, /Install Comfinette/)
+  assert.match(installSteps('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', false).text, /Tap Share/)
+
+  const play = page('/play')
+  assert.match(play, /src="\/workhero-html\/index\.html"/)
+  assert.match(play, /<progress/)
+  assert.doesNotMatch(play, oldGame)
+  assert.match(page('/play?v=0.0.1'), /src="\/workhero-html\/index\.html\?v=0\.0\.1"/)
+
+  const html = read('index.html')
+  for (const [name, text] of [['index.html', html], ['site.webmanifest', read('public/site.webmanifest')]]) {
+    assert.doesNotMatch(text, oldGame, `${name} names the old game`)
   }
-  const versionedGame = renderToStaticMarkup(createElement(StaticRouter, { location: '/play/webgl?v=0.0.1' },
-    createElement(LangProvider, null, createElement(App))))
-  assert.match(versionedGame, /src="\/workhero-html\/index\.html\?v=0\.0\.1"/)
-  delete globalThis.localStorage
-  console.log(`Passed: rules, ${wiki.props.length} Shop items, demo locks, assets, and ${routes.length * 2} bilingual route renders.`)
+  const files = [...(html + read('src/index.css') + read('public/site.webmanifest') + home + play).matchAll(/(?:%SITE_URL%|["'(])(\/[\w./-]+\.(?:png|jpg|webp|ttf|webmanifest))/g)].map(m => m[1])
+  assert.ok(files.length > 8)
+  for (const file of files) assert.ok(existsSync(resolve(root, 'public' + file)), `Missing file: ${file}`)
+
+  const game = read('public/workhero-html/index.html')
+  assert.doesNotMatch(game.match(/<title>(.*?)<\/title>/)[1], oldGame, 'the copied build still has the old title: sync a Comfinette build')
+  const manifest = JSON.parse(read('public/workhero-html/manifest.json'))
+  assert.equal(manifest.name, 'Comfinette', 'the copied build still installs under the old name')
+  console.log('Passed: Home, Play, their files and the copied build.')
 } finally {
   await server.close()
 }

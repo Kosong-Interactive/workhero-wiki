@@ -15,7 +15,7 @@ const manifest = JSON.parse(await readFile(path.join(source, 'manifest.json'), '
 for (const icon of manifest.icons ?? []) await readFile(path.join(source, icon.src))
 const files = await readdir(path.join(source, 'Build'))
 const framework = files.find(name => name.endsWith('.framework.js.unityweb'))
-if (!framework) throw new Error('Expected the Brotli/fallback WorkHero framework')
+if (!framework) throw new Error('Expected the Brotli/fallback framework')
 const code = brotliDecompressSync(await readFile(path.join(source, 'Build', framework))).toString()
 if (!code.includes('workhero-browser-input-guard')) throw new Error('Build lacks the runtime iPhone keyboard guard')
 await rm(destination, { recursive: true, force: true })
