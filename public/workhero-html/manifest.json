@@ -1,8 +1,8 @@
 {
   "id": "./index.html",
-  "name": "WorkHero: Idle Management",
-  "short_name": "WorkHero",
-  "description": "A cozy idle game about a freelance developer: learn skills, take jobs, work at your desk and build your room.",
+  "name": "Comfinette",
+  "short_name": "Comfinette",
+  "description": "A cozy game about starting a clothing label from home: sew clothes, ship orders and open your own store.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
