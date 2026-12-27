@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { webcrypto } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { createServer as createHttpServer } from 'node:http'
 import { resolve } from 'node:path'
@@ -8,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server.js'
 import { createServer } from 'vite'
 
+globalThis.crypto ??= webcrypto // Node 18 has none
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = file => readFileSync(resolve(root, file), 'utf8')
 const oldGame = /work\s?hero(?!-html)/i
@@ -23,21 +25,25 @@ try {
   assert.doesNotMatch(home, /\bfree\b/i, 'the page says demo, not free (user, 2026-12-26)')
   assert.doesNotMatch(home, oldGame)
 
-  assert.match(home, /Save to desktop/)
+  assert.doesNotMatch(home, /desktop/i, 'no "Save to desktop" (user, 2026-12-27)')
+  assert.match(home, /<dialog[^>]*>.*Enter your demo key/)
   const site = JSON.parse(read('public/site.webmanifest'))
-  assert.deepEqual([site.start_url, site.display, site.orientation], ['/play', 'standalone', 'landscape'], 'the saved app opens the game in landscape')
-  const { installSteps } = await server.ssrLoadModule('/src/install.ts')
-  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) '
-  assert.match(installSteps(mac + 'Version/18.0 Safari/605.1.15', false).text, /Add to Dock/)
-  assert.match(installSteps(mac + 'Version/18.0 Safari/605.1.15', true).text, /Add to Home Screen/, 'an iPad says it is a Mac')
-  assert.match(installSteps(mac + 'Chrome/140.0 Safari/537.36', false).text, /Install Comfinette/)
-  assert.match(installSteps('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', false).text, /Tap Share/)
+  assert.deepEqual([site.start_url, site.display, site.orientation], ['/play', 'standalone', 'landscape'], 'an app saved earlier still opens the game in landscape')
+  const locked = page('/play')
+  assert.match(locked, /Enter your demo key/)
+  assert.doesNotMatch(locked, /<iframe/, 'the game waits for the key')
+  const { DEMO_KEY_HASH, hashKey, unlock } = await server.ssrLoadModule('/src/demoKey.ts')
+  assert.match(DEMO_KEY_HASH, /^[0-9a-f]{64}$/)
+  assert.equal(await hashKey(' comfi-ab2c de3f '), await hashKey('COMFI-AB2C-DE3F'), 'capitals, spaces and dashes do not matter')
+  assert.equal(await unlock('COMFI-AB2C-DE3F'), false)
+  if (process.env.DEMO_KEY) assert.equal(await hashKey(process.env.DEMO_KEY), DEMO_KEY_HASH, 'DEMO_KEY is not the key the site wants')
 
-  const play = page('/play')
+  const { default: Play } = await server.ssrLoadModule('/src/pages/Play.tsx')
+  const play = renderToStaticMarkup(createElement(Play, { version: null }))
   assert.match(play, /src="\/workhero-html\/index\.html"/)
   assert.match(play, /<progress/)
   assert.doesNotMatch(play, oldGame)
-  assert.match(page('/play?v=0.0.1'), /src="\/workhero-html\/index\.html\?v=0\.0\.1"/)
+  assert.match(renderToStaticMarkup(createElement(Play, { version: '0.0.1' })), /src="\/workhero-html\/index\.html\?v=0\.0\.1"/)
 
   const html = read('index.html')
   for (const [name, text] of [['index.html', html], ['site.webmanifest', read('public/site.webmanifest')]]) {

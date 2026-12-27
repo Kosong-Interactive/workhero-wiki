@@ -1,18 +1,17 @@
-import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { install, installSteps, isPhone, useInstalled } from '../install'
+import { MouseEvent, useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useUnlocked } from '../demoKey'
+import KeyForm from '../KeyForm'
 
 export default function Home() {
-  const installed = useInstalled()
-  const [phone] = useState(() => typeof window !== 'undefined' && isPhone())
-  const steps = useRef<HTMLDialogElement>(null)
-  const [help, setHelp] = useState({ text: '', apart: false })
-  const label = phone ? 'Add to home screen' : 'Save to desktop'
+  const unlocked = useUnlocked()
+  const navigate = useNavigate()
+  const asking = useRef<HTMLDialogElement>(null)
 
-  async function save() {
-    if (await install()) return
-    setHelp(installSteps(navigator.userAgent))
-    steps.current?.showModal()
+  function play(event: MouseEvent) {
+    if (unlocked) return
+    event.preventDefault()
+    asking.current?.showModal()
   }
 
   return <main className="home">
@@ -20,17 +19,11 @@ export default function Home() {
     <h1><img src="/comfinette-logo.webp" width="1200" height="267" alt="Comfinette" /></h1>
     <div className="home-menu">
       <p>Start a clothing label from home. Sew clothes, ship orders and open your own store.</p>
-      <div className="home-buttons">
-        <Link className="button" to="/play">Play the demo</Link>
-        {!installed && <button className="button plain" type="button" onClick={save}>{label}</button>}
-      </div>
+      <Link className="button" to="/play" onClick={play}>Play the demo</Link>
       <small>This is a demo, still in development. Best on a computer with a mouse.</small>
     </div>
-    <dialog ref={steps} className="steps" aria-labelledby="steps-title">
-      <h2 id="steps-title">{label}</h2>
-      <p>{help.text}</p>
-      {help.apart && <p>Do this before you start: a game saved in this browser does not move with it.</p>}
-      <form method="dialog"><button className="button">OK</button></form>
+    <dialog ref={asking} className="key-card" aria-labelledby="key-title">
+      <KeyForm onCancel={() => asking.current?.close()} onUnlock={() => navigate('/play')} />
     </dialog>
   </main>
 }
