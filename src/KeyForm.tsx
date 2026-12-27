@@ -15,7 +15,7 @@ export default function KeyForm({ onCancel, onUnlock }: { onCancel: () => void; 
   return <form className="key" onSubmit={submit}>
     <h2 id="key-title">Enter your demo key</h2>
     <label htmlFor="demo-key">You need a key to play the demo.</label>
-    <input id="demo-key" value={key} onChange={event => { setKey(event.target.value); setWrong(false) }} placeholder="COMFI-XXXX-XXXX" required autoFocus
+    <input id="demo-key" value={key} onChange={event => { setKey(event.target.value); setWrong(false) }} placeholder="COMFIXXXXXXXX" required autoFocus
       autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-invalid={wrong} aria-describedby="key-error" />
     <p id="key-error" className="key-error" role="alert">{wrong && 'That key is not right. Check it and try again.'}</p>
     <div className="key-buttons">
