@@ -78,7 +78,7 @@ export default function Play({ version }: { version: string | null }) {
       {buildKnown && started && <iframe key={attempt} ref={frame} src={gameUrl} title="Play Comfinette" allow="autoplay; fullscreen" allowFullScreen />}
       {loading && <div className="loading">
         <section>
-          <img src="/comfinette-logo.webp" width="1200" height="293" alt="" />
+          <img src="/comfinette-logo.webp" width="1200" height="314" alt="" />
           {failed ? <>
             <h2 role="alert">Could not load the game</h2>
             <p>Check your connection and try again.</p>
