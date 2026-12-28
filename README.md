@@ -14,15 +14,23 @@ in Git history (last at `ef33ba0`). The brief is `Docs/ComfinetteWiki.md` in the
 - `npm test`: renders both pages, checks the one Play link, that every file they use exists, and that neither the site nor the copied build says WorkHero.
 - `npm run build`: typecheck and build. The share picture needs an absolute address: on Vercel it uses the production domain, elsewhere pass `VITE_SITE_URL=https://your-domain.example`.
 
-## Demo key
+## Demo keys
 
-Everybody uses the same key for now, checked in the browser (`src/demoKey.ts`). The repo is public, so it holds only the key's SHA-256: never write the key itself in it. The key keeps
-passers-by out and is no real protection, because the files under `/workhero-html/` stay reachable. To change it, run this with the new key (capitals, no dashes) and put the result in
-`DEMO_KEY_HASH`; browsers that had the old key are asked again. `DEMO_KEY=... npm test` checks a key.
+Each person gets one key, for two devices (browsers). The keys are documents in Firestore, collection `demo-keys` of the Firebase project `workhero-44df5`: the key is the document's id, with
+`status` (`available`, `given`, `used`, `blocked`), `name`, `devices` and `usedAt`. The site signs the browser in without a name, reads the key and takes a place (`src/demoKey.ts`); a blocked key
+closes the game at the next visit. The keys keep passers-by out and are no real protection, because the files under `/workhero-html/` stay reachable.
+
+This repo is public: never write a key or the service account file in it. The script reads the file from `~/.comfinette/firebase-admin.json`, or from the path in `FIREBASE_ADMIN`.
 
 ```sh
-printf %s COMFIXXXXXXXX | shasum -a 256
+node scripts/demo-keys.mjs generate 50
+node scripts/demo-keys.mjs give "Andi" "Budi"
+node scripts/demo-keys.mjs list
+node scripts/demo-keys.mjs block COMFIXXXXXXXX
+node scripts/demo-keys.mjs reset COMFIXXXXXXXX
 ```
+
+`docs/demo-keys.rules` is the block for this collection in the project's Firestore rules, which also hold the old game's rules: add it above the last `match`, never replace the rest.
 
 ## After a game build
 
