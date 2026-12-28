@@ -15,15 +15,6 @@ img { display: block; max-width: 100%; height: auto; }
 /* The game's own Home (StickerFrontendBuilder): --u is one unit of its 1920 x 1080 canvas. */
 .button.plain { background: var(--cream); }
 .button.plain:hover { background: #ffeeb8; }
-.key-card { width: min(100% - 32px, 460px); padding: 28px; border: 3px solid var(--ink); border-radius: 30px; background: var(--paper); color: var(--ink); }
-.key-card::backdrop { background: #2b253099; }
-.key { width: 100%; display: grid; gap: 12px; text-align: left; }
-.key h2 { font-size: 24px; font-weight: 800; }
-.key input { width: 100%; min-height: 52px; padding: 8px 16px; border: 3px solid var(--ink); border-radius: 14px; background: var(--cream); color: var(--ink); font: inherit; font-size: 20px; text-transform: uppercase; }
-.key input[aria-invalid=true] { border-color: #b3321f; }
-.key-error { min-height: 24px; color: #b3321f; font-size: 16px; }
-.key-buttons { display: flex; gap: 12px; }
-.key-buttons .button { flex: 1; padding-inline: 12px; }
 
 .home { --u: min(100vw / 1920, 100vh / 1080); position: relative; height: 100vh; height: 100dvh; min-height: 330px; overflow: hidden; background: linear-gradient(90deg, #2b2530b3, #2b253000 55%), var(--calm) url('/store-day.webp') 70% 60% / cover no-repeat; }
 .home-tape { position: absolute; left: 0; top: calc(84 * var(--u)); width: max(100vw, 2640 * var(--u)); max-width: none; }
@@ -63,8 +54,6 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-height: 480px) {
   .home-menu { width: min(100% - 48px, 440px); }
   .loading section { padding: 14px 24px; gap: 6px; }
-  .key-card { padding: 14px 24px; }
-  .key { gap: 6px; }
   .loading img { width: 200px; }
   .loading::before, .loading::after { height: 24px; }
 }
