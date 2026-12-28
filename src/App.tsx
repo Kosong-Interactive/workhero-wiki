@@ -1,5 +1,6 @@
+import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { useUnlocked } from './demoKey'
+import { checkAgain, useUnlocked } from './demoKey'
 import Home from './pages/Home'
 import Locked from './pages/Locked'
 import Play from './pages/Play'
@@ -7,6 +8,7 @@ import Play from './pages/Play'
 export default function App() {
   const { search } = useLocation()
   const unlocked = useUnlocked()
+  useEffect(() => { void checkAgain() }, [])
   const version = new URLSearchParams(search).get('v')
   return <Routes>
     <Route path="/" element={<Home />} />

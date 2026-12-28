@@ -32,11 +32,7 @@ try {
   const locked = page('/play')
   assert.match(locked, /Enter your demo key/)
   assert.doesNotMatch(locked, /<iframe/, 'the game waits for the key')
-  const { DEMO_KEY_HASH, hashKey, unlock } = await server.ssrLoadModule('/src/demoKey.ts')
-  assert.match(DEMO_KEY_HASH, /^[0-9a-f]{64}$/)
-  assert.equal(await hashKey(' comfi-ab2c de3f '), await hashKey('COMFI-AB2C-DE3F'), 'capitals, spaces and dashes do not matter')
-  assert.equal(await unlock('COMFI-AB2C-DE3F'), false)
-  if (process.env.DEMO_KEY) assert.equal(await hashKey(process.env.DEMO_KEY), DEMO_KEY_HASH, 'DEMO_KEY is not the key the site wants')
+  await checkKeys(await server.ssrLoadModule('/src/demoKey.ts'))
 
   const { default: Play } = await server.ssrLoadModule('/src/pages/Play.tsx')
   const play = renderToStaticMarkup(createElement(Play, { version: null }))
@@ -60,4 +56,37 @@ try {
   console.log('Passed: Home, Play, their files and the copied build.')
 } finally {
   await server.close()
+}
+
+// Firestore as the site sees it: one key somebody was given, a blocked one and one nobody has yet.
+async function checkKeys({ cleanKey, unlock }) {
+  assert.equal(cleanKey(' comfi-ab2c de3f '), 'COMFIAB2CDE3F', 'capitals, spaces and dashes do not matter')
+  const real = globalThis.fetch
+  const keys = { GIVEN: { status: 'given', devices: [] }, FULL: { status: 'used', devices: ['a', 'b'] }, BLOCKED: { status: 'blocked', devices: [] }, SPARE: { status: 'available', devices: [] } }
+  const writes = []
+  const reply = (body, status = 200) => new Response(JSON.stringify(body), { status })
+  globalThis.fetch = async (url, options) => {
+    if (url.includes('accounts:signUp')) return reply({ idToken: 't', refreshToken: 'r', localId: 'me' })
+    if (url.includes('securetoken')) return reply({ id_token: 't', refresh_token: 'r', user_id: 'me' })
+    if (url.endsWith(':commit')) {
+      const [{ update }] = JSON.parse(options.body).writes
+      const devices = update.fields.devices.arrayValue.values.map(value => value.stringValue)
+      writes.push(devices)
+      keys[update.name.split('/').pop()] = { status: update.fields.status.stringValue, devices }
+      return reply({})
+    }
+    const key = keys[url.split('/').pop()]
+    if (!key) return reply({}, 404)
+    return reply({ updateTime: 'now', fields: { status: { stringValue: key.status }, devices: { arrayValue: { values: key.devices.map(stringValue => ({ stringValue })) } } } })
+  }
+  try {
+    for (const [key, answer] of [['NOTHING', 'wrong'], ['', 'wrong'], ['SPARE', 'wrong'], ['BLOCKED', 'blocked'], ['FULL', 'used'], ['GIVEN', 'ok'], ['given', 'ok']]) {
+      assert.equal(await unlock(key), answer, `key ${key}`)
+    }
+    assert.deepEqual(writes, [['me']], 'a device takes one place, once')
+    globalThis.fetch = async () => { throw new TypeError('no connection') }
+    assert.equal(await unlock('GIVEN'), 'offline')
+  } finally {
+    globalThis.fetch = real
+  }
 }
