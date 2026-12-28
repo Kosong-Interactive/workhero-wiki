@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { brotliDecompressSync } from 'node:zlib'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const source = path.resolve(process.argv[2] ?? path.join(root, '../_build/workhero-html'))
+const source = path.resolve(process.argv[2] ?? path.join(root, '../_build/comfinette-html'))
 const destination = path.join(root, 'public/workhero-html')
 if (source === destination || source.startsWith(destination + path.sep)) throw new Error('Source must be outside the published build folder')
 const html = await readFile(path.join(source, 'index.html'), 'utf8')

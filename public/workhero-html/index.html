@@ -136,9 +136,9 @@
       }
       const config = {
         arguments: [],
-        dataUrl: "Build/workhero-html.data.unityweb",
-        frameworkUrl: "Build/workhero-html.framework.js.unityweb",
-        codeUrl: "Build/workhero-html.wasm.unityweb",
+        dataUrl: "Build/comfinette-html.data.unityweb",
+        frameworkUrl: "Build/comfinette-html.framework.js.unityweb",
+        codeUrl: "Build/comfinette-html.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Kosong Interactive",
         productName: "Comfinette",
@@ -165,7 +165,7 @@
       }
       reportLoading('loading', 0);
       const loader = document.createElement("script");
-      loader.src = versionedBuildUrl("Build/workhero-html.loader.js");
+      loader.src = versionedBuildUrl("Build/comfinette-html.loader.js");
       loader.onerror = () => loadFailed("Could not load the Unity loader.");
       loader.onload = () => {
         if (typeof createUnityInstance !== 'function') {

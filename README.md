@@ -5,8 +5,8 @@ in Git history (last at `ef33ba0`). The brief is `Docs/ComfinetteWiki.md` in the
 
 | Route | What it shows |
 | --- | --- |
-| `/` | The game's Home: logo, measuring tape and store, with Play, which asks for the demo key |
-| `/play` | The WebGL game filling the window, with a loading card; asks for the demo key first |
+| `/` | The game's Home: logo, measuring tape and store, with Play on browser and Download game (the Google Drive folder with the desktop builds, `src/pages/Home.tsx`) |
+| `/play` | The WebGL game filling the window, with a loading card |
 | `/play/webgl` | The game's old address, goes to `/play` |
 | anything else | Goes to `/` |
 
@@ -16,9 +16,10 @@ in Git history (last at `ef33ba0`). The brief is `Docs/ComfinetteWiki.md` in the
 
 ## Demo keys
 
-Each person gets one key, for two devices (browsers). The keys are documents in Firestore, collection `demo-keys` of the Firebase project `workhero-44df5`: the key is the document's id, with
-`status` (`available`, `given`, `used`, `blocked`), `name`, `devices` and `usedAt`. The site signs the browser in without a name, reads the key and takes a place (`src/demoKey.ts`); a blocked key
-closes the game at the next visit. The keys keep passers-by out and are no real protection, because the files under `/workhero-html/` stay reachable.
+Each person gets one key, for two devices (a browser or a computer). The keys are documents in Firestore, collection `demo-keys` of the Firebase project `workhero-44df5`: the key is the document's id, with
+`status` (`available`, `given`, `used`, `blocked`), `name`, `devices` and `usedAt`. The game itself asks for the
+key on its Home screen, in the browser and on the desktop (`DemoKeyService` in the game repo); the site does not (user, 2026-12-28). A blocked key closes the game at the next start. The
+site used to ask, and a browser that gave its key then keeps its place.
 
 This repo is public: never write a key or the service account file in it. The script reads the file from `~/.comfinette/firebase-admin.json`, or from the path in `FIREBASE_ADMIN`.
 
@@ -37,8 +38,8 @@ node scripts/demo-keys.mjs reset COMFIXXXXXXXX
 Run from the game repo (the full rule is "WebGL delivery" in its `.claude/rules/tech-stack.md`):
 
 ```sh
-python3 Docs/Audits/WebGlDelivery20261104/verify_html.py ../_build/workhero-html
-npm --prefix ../workhero-wiki run sync:webgl -- "$PWD/../_build/workhero-html"
+python3 Docs/Audits/WebGlDelivery20261104/verify_html.py ../_build/comfinette-html
+npm --prefix ../workhero-wiki run sync:webgl -- "$PWD/../_build/comfinette-html"
 npm --prefix ../workhero-wiki test
 npm --prefix ../workhero-wiki run build
 ```
