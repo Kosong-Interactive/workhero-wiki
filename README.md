@@ -45,6 +45,7 @@ npm --prefix ../workhero-wiki run build
 ```
 
 - The sync replaces `public/workhero-html` with the whole build and refuses one without the loading messages, the app manifest or the iPhone keyboard guard.
+- GitHub refuses files over 100 MB, so the sync cuts the data file into 40 MB parts named after its hash, and puts `scripts/join-data-parts.js` into the copied `index.html`: it answers the Unity loader's request for the whole file by streaming the parts. `npm test` checks that the parts join to the file Unity built and that no build file is over 100 MB.
 - `.unityweb` files are served as binary **without** `Content-Encoding: br`; the game unpacks them itself. `/workhero-html/*` is always revalidated, and the build's `GUID.txt` is passed as `?v=`.
 - The folder name `workhero-html` and the message name `workhero-load` are internal: the game template uses them too.
 - The game is saved in the player's browser and belongs to this web address. A phone sees a notice that the game needs a mouse and keyboard, with "Play anyway".
