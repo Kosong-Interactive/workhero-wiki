@@ -86,7 +86,7 @@ export default function Play({ version }: { version: string | null }) {
           </> : <>
             <progress max="1" value={progress} aria-label="Game loading progress" />
             <strong>{Math.floor(progress * 100)}%</strong>
-            <p role="status">{progress >= .9 ? 'Starting the game…' : 'Downloading game files…'}</p>
+            <p role="status">{progress >= .9 ? 'Starting the game...' : 'Downloading game update...'}</p>
             {slow && <small>The first load can take longer. Keep this page open.</small>}
           </>}
         </section>
