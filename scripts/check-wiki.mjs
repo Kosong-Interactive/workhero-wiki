@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { webcrypto } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { createHash, webcrypto } from 'node:crypto'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { createServer as createHttpServer } from 'node:http'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -52,6 +52,17 @@ try {
   assert.doesNotMatch(game.match(/<title>(.*?)<\/title>/)[1], oldGame, 'the copied build still has the old title: sync a Comfinette build')
   const manifest = JSON.parse(read('public/workhero-html/manifest.json'))
   assert.equal(manifest.name, 'Comfinette', 'the copied build still installs under the old name')
+  const build = resolve(root, 'public/workhero-html/Build')
+  const data = JSON.parse(game.match(/^\}\)\((\{.*\})\);$/m)[1])
+  const whole = createHash('sha256')
+  for (const part of data.parts) {
+    const bytes = readFileSync(resolve(build, part.name))
+    assert.equal(bytes.length, part.bytes, part.name)
+    whole.update(bytes)
+  }
+  assert.equal(`"${whole.digest('hex')}"`, data.etag, 'the data parts join to the file Unity built')
+  assert.equal(data.parts.reduce((sum, part) => sum + part.bytes, 0), data.bytes)
+  for (const name of readdirSync(build)) assert.ok(statSync(resolve(build, name)).size < 100 * 1024 * 1024, `${name} is over GitHub's 100 MB`)
   console.log('Passed: Home, Play, their files and the copied build.')
 } finally {
   await server.close()
