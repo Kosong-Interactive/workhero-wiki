@@ -8,6 +8,7 @@ in Git history (last at `ef33ba0`). The brief is `Docs/ComfinetteWiki.md` in the
 | `/` | The game's Home: logo, measuring tape and store, with Play on browser and Download game (the Google Drive folder with the desktop builds, `src/pages/Home.tsx`) |
 | `/play` | The WebGL game filling the window, with a loading card |
 | `/play/webgl` | The game's old address, goes to `/play` |
+| `/npc-creator` | The NPC Creator, a second Unity build behind one shared login; nothing links to it and search engines are told to skip it |
 | anything else | Goes to `/` |
 
 - `npm run dev`: start the site.
@@ -32,6 +33,19 @@ node scripts/demo-keys.mjs reset COMFIXXXXXXXX
 ```
 
 `docs/demo-keys.rules` is the block for this collection in the project's Firestore rules, which also hold the old game's rules: add it above the last `match`, never replace the rest.
+
+## NPC Creator
+
+Friends make a character at `/npc-creator` and send the file back; `Docs/NpcCreatorPlan.md` in the game repo has the whole design. Everybody uses the same username and password. Set them with
+
+```sh
+npm run npc-login
+```
+
+It asks for both and writes only a salted hash to `src/npc-login.json`; the page checks it in the browser. That keeps strangers out of the way, but it is not real security: the hash is public and the build can be
+reached by its own address, so use a password that is used nowhere else. `npm run npc-login -- close` closes the page. Both work after the next deploy.
+
+A new build goes in with `npm run sync:npc-creator -- "$PWD/../_build/npc-creator-html"` from the game repo, then the tests and the build as below.
 
 ## After a game build
 
