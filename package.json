@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "sync:webgl": "node scripts/sync-webgl.mjs"
+    "sync:webgl": "node scripts/sync-webgl.mjs",
+    "sync:npc-creator": "node scripts/sync-webgl.mjs --npc-creator",
+    "npc-login": "node scripts/npc-login.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

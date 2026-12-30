@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Comfinette NPC Creator</title>
+    <meta name="robots" content="noindex">
+    <!-- Installable as an app (user, 2026-11-07): the manifest gives the browser's install prompt its name, icons and a full-screen landscape window. -->
+    <meta name="theme-color" content="#11141B">
+    <link rel="icon" type="image/png" sizes="192x192" href="TemplateData/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="TemplateData/apple-touch-icon.png">
+    <style>
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      /* Static fallback for direct hosting. The framework also carries the keyboard guard for hosts that replace this HTML. */
+      input, textarea, select {
+        font-size: 16px !important;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #11141B;
+        touch-action: none;
+        overscroll-behavior: none;
+      }
+
+      #unity-container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      #unity-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+      }
+
+      /* The game is locked to landscape (user, 2026-11-11). A browser cannot lock a phone's orientation outside fullscreen, so a touch device held upright
+         gets this cover asking for a turn; a desktop window of any shape never does. */
+      #rotate-cover {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: #11141B;
+        color: #F4F1EA;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 24px;
+        padding: 24px;
+      }
+
+      #rotate-cover svg {
+        width: 96px;
+        height: 96px;
+        animation: rotate-hint 2.4s ease-in-out infinite;
+      }
+
+      #rotate-cover p {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      @keyframes rotate-hint {
+        0%, 20% { transform: rotate(0deg); }
+        60%, 100% { transform: rotate(-90deg); }
+      }
+
+      @media (orientation: portrait) and (hover: none) and (pointer: coarse) {
+        #rotate-cover {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="rotate-cover" role="alert">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#F5A623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="20" y="6" width="24" height="44" rx="4"/>
+        <line x1="29" y1="44" x2="35" y2="44"/>
+        <path d="M14 58h36M44 52l6 6-6 6" transform="translate(0 -4)"/>
+      </svg>
+      <p>Rotate your device to landscape</p>
+    </div>
+    <div id="unity-container">
+      <canvas id="unity-canvas" width=960 height=540 tabindex="-1"></canvas>
+    </div>
+    <script id="data-parts">
+// Runs in the game's page before the Unity loader. GitHub refuses files over 100 MB, so sync-webgl.mjs cuts the data file into parts;
+// this answers the loader's request for the whole file by streaming the parts one after another. Unity never sees the parts.
+(function (data) {
+  const browserFetch = window.fetch.bind(window);
+  const attempts = 4;
+
+  async function openPart(part, version) {
+    const url = new URL('Build/' + part.name, window.location.href);
+    url.search = version;
+    const response = await browserFetch(url.href);
+    if (!response.ok || !response.body) throw new Error('Could not load ' + part.name + ' (' + response.status + ')');
+    return response.body.getReader();
+  }
+
+  // Sends one part on; after a dropped connection it asks for that part again and skips the bytes already sent.
+  async function sendPart(part, version, controller, isCancelled) {
+    let sent = 0;
+    for (let attempt = 1; ; attempt++) {
+      let reader;
+      try {
+        reader = await openPart(part, version);
+        let position = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (isCancelled()) return reader.cancel();
+          if (done) break;
+          const skip = Math.min(value.length, Math.max(0, sent - position));
+          position += value.length;
+          if (position > part.bytes) throw new Error(part.name + ' is too long');
+          if (skip < value.length) {
+            controller.enqueue(skip ? value.subarray(skip) : value);
+            sent = position;
+          }
+        }
+        if (position !== part.bytes) throw new Error(part.name + ' is incomplete');
+        return;
+      } catch (error) {
+        if (reader) reader.cancel().catch(function () {});
+        if (attempt === attempts || isCancelled()) throw error;
+        await new Promise(function (resolve) { setTimeout(resolve, 500 * attempt); });
+      }
+    }
+  }
+
+  window.fetch = function (input, init) {
+    const url = new URL(typeof input === 'string' ? input : input.url || String(input), window.location.href);
+    if (!url.pathname.endsWith('/Build/' + data.name)) return browserFetch(input, init);
+    const headers = { 'Content-Length': String(data.bytes), 'Content-Type': 'application/octet-stream', 'ETag': data.etag };
+    const asked = new Headers((init && init.headers) || {}).get('If-None-Match');
+    if (asked === data.etag) return Promise.resolve(new Response(null, { status: 304, headers: headers }));
+    if (init && init.method === 'HEAD') return Promise.resolve(new Response(null, { headers: headers }));
+    let cancelled = false;
+    const body = new ReadableStream({
+      async start(controller) {
+        try {
+          for (const part of data.parts) await sendPart(part, url.search, controller, function () { return cancelled; });
+          if (!cancelled) controller.close();
+        } catch (error) {
+          if (!cancelled) controller.error(error);
+        }
+      },
+      cancel() { cancelled = true; },
+    });
+    return Promise.resolve(new Response(body, { headers: headers }));
+  };
+})({"name":"npc-creator-html.data.unityweb","bytes":47891960,"etag":"\"30af4914a1a014046814e6c7ac1456a6a3d259683ffcacfcd40e64385801e2b7\"","parts":[{"name":"npc-creator-html.data-30af4914-1.unityweb","bytes":41943040},{"name":"npc-creator-html.data-30af4914-2.unityweb","bytes":5948920}]});
+    </script>
+    <script>
+      // Prevent iOS Safari rubber-band scroll / pinch-zoom from fighting the game canvas.
+      document.addEventListener('touchmove', function (event) {
+        event.preventDefault();
+      }, { passive: false });
+
+      // Keyboard/zoom protection is bundled in WorkheroBrowserInput.jspre so hosted wrappers retain it.
+
+      // Browsers start the audio context suspended until a real user gesture. Unity does not
+      // always resume it on its own, and on iOS a sound "started" while suspended never becomes
+      // audible — so resume it explicitly on the first pointer down, then stop listening.
+      document.addEventListener('pointerdown', function resumeAudio() {
+        const context = window.unityInstance
+          && window.unityInstance.Module
+          && window.unityInstance.Module.WEBAudio
+          && window.unityInstance.Module.WEBAudio.audioContext;
+
+        if (context && context.state === 'suspended') {
+          context.resume();
+        }
+
+        document.removeEventListener('pointerdown', resumeAudio);
+      });
+
+      // Report real Unity loading progress to the same-origin wiki player.
+      function reportLoading(status, progress) {
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: 'workhero-load', status: status, progress: progress || 0 }, window.location.origin);
+        }
+      }
+      const config = {
+        arguments: [],
+        dataUrl: "Build/npc-creator-html.data.unityweb",
+        frameworkUrl: "Build/npc-creator-html.framework.js.unityweb",
+        codeUrl: "Build/npc-creator-html.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Kosong Interactive",
+        productName: "Comfinette",
+        productVersion: "0.1.0",
+        // Cap high-DPI rendering at 2 to limit the number of pixels drawn on phones.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      };
+
+      const buildVersion = new URLSearchParams(window.location.search).get("v") || config.productVersion;
+      function versionedBuildUrl(path) {
+        const url = new URL(path, window.location.href);
+        url.searchParams.set("v", buildVersion);
+        return url.href;
+      }
+
+      function loadFailed(message) {
+        reportLoading('error', 0);
+        if (window.parent === window) alert(message);
+        console.error(message);
+      }
+
+      for (const key of ["dataUrl", "frameworkUrl", "workerUrl", "codeUrl", "symbolsUrl"]) {
+        if (config[key]) config[key] = versionedBuildUrl(config[key]);
+      }
+      reportLoading('loading', 0);
+      const loader = document.createElement("script");
+      loader.src = versionedBuildUrl("Build/npc-creator-html.loader.js");
+      loader.onerror = () => loadFailed("Could not load the Unity loader.");
+      loader.onload = () => {
+        if (typeof createUnityInstance !== 'function') {
+          loadFailed("The Unity loader did not start.");
+          return;
+        }
+
+        createUnityInstance(document.querySelector("#unity-canvas"), config,
+          (progress) => reportLoading('loading', progress)).then((unityInstance) => {
+          // Exposed so the audio-unlock listener above can reach the WebAudio context.
+          window.unityInstance = unityInstance;
+          reportLoading('ready', 1);
+        }).catch(loadFailed);
+      };
+      document.body.appendChild(loader);
+    </script>
+  </body>
+</html>

@@ -5,10 +5,13 @@ import { fileURLToPath } from 'node:url'
 import { brotliDecompressSync } from 'node:zlib'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const source = path.resolve(process.argv[2] ?? path.join(root, '../_build/comfinette-html'))
-const destination = path.join(root, 'public/workhero-html')
+const creator = process.argv.includes('--npc-creator')
+const given = process.argv.slice(2).find(value => !value.startsWith('--'))
+const source = path.resolve(given ?? path.join(root, creator ? '../_build/npc-creator-html' : '../_build/comfinette-html'))
+const published = creator ? 'public/npc-creator-html' : 'public/workhero-html'
+const destination = path.join(root, published)
 if (source === destination || source.startsWith(destination + path.sep)) throw new Error('Source must be outside the published build folder')
-const html = await readFile(path.join(source, 'index.html'), 'utf8')
+let html = await readFile(path.join(source, 'index.html'), 'utf8')
 if (html.includes('{{{')) throw new Error('Use the generated build, not the Unity template')
 if (!html.includes("type: 'workhero-load'") || !html.includes("reportLoading('ready', 1)")) throw new Error('Build lacks the loading progress bridge; update the Responsive template/output before syncing')
 if (!html.includes('rel="manifest"')) throw new Error('Build lacks the web app manifest link; update the Responsive template before syncing')
@@ -34,9 +37,14 @@ for (let start = 0; start < data.length; start += PART_BYTES) {
 }
 const listing = { name: dataName, bytes: data.length, etag: `"${hash}"`, parts: parts.map(part => ({ name: part.name, bytes: part.bytes.length })) }
 const joiner = (await readFile(path.join(root, 'scripts/join-data-parts.js'), 'utf8')).replace('__DATA__', () => JSON.stringify(listing))
+// The creator shares the game's template but is not the game: its own title, no app to install, nothing for search engines.
+if (creator) {
+  html = html.replace(/<title>.*?<\/title>/, '<title>Comfinette NPC Creator</title>\n    <meta name="robots" content="noindex">').replace(/^.*(rel="manifest"|-web-app-).*\n/gm, '')
+  if (html.includes('manifest.json') || !html.includes('noindex')) throw new Error('Could not make the page of the creator; the Responsive template changed')
+}
 await rm(destination, { recursive: true, force: true })
 await mkdir(destination, { recursive: true })
-await cp(source, destination, { recursive: true, filter: file => path.basename(file) !== dataName })
+await cp(source, destination, { recursive: true, filter: file => path.basename(file) !== dataName && !(creator && path.basename(file) === 'manifest.json') })
 for (const part of parts) await writeFile(path.join(destination, 'Build', part.name), part.bytes)
 await writeFile(path.join(destination, 'index.html'), html.replace(firstScript, () => `<script id="data-parts">\n${joiner}    </script>\n    ${firstScript}`))
-console.log(`Copied WebGL build to public/workhero-html, the data file in ${parts.length} parts`)
+console.log(`Copied WebGL build to ${published}, the data file in ${parts.length} parts`)

@@ -57,3 +57,10 @@ img { display: block; max-width: 100%; height: auto; }
   .loading img { width: 200px; }
   .loading::before, .loading::after { height: 24px; }
 }
+
+.loading h1 { font-size: 26px; font-weight: 800; line-height: 1.2; }
+.login { width: 100%; display: grid; gap: 12px; }
+.login label { display: grid; gap: 4px; text-align: left; font-size: 16px; }
+.login input { width: 100%; min-height: 48px; padding: 8px 14px; border: 3px solid var(--ink); border-radius: 14px; background: var(--cream); color: var(--ink); font: inherit; font-size: 18px; }
+.login .problem { min-height: 1.5em; color: #a5321c; font-size: 16px; }
+.login .button:disabled { background: #e9dfc8; cursor: default; }
