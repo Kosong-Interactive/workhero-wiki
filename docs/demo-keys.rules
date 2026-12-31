@@ -12,3 +12,23 @@
         && request.resource.data.devices == resource.data.devices.concat([request.auth.uid])
         && request.resource.data.usedAt == request.time;
     }
+
+    // ---- Comfinette cloud saves ----
+    // One save per demo key. Whoever knows the key may read it, as with the key itself; only the devices that hold a place of a key that still works may write it. Nobody lists or deletes.
+    match /demo-saves/{key} {
+      allow get: if request.auth != null;
+      allow list, delete: if false;
+      allow create, update: if request.auth != null
+        && holdsPlace(key, request.auth.uid)
+        && request.resource.data.keys().hasOnly(['device', 'schema', 'checksum', 'payload', 'savedAt'])
+        && request.resource.data.device == request.auth.uid
+        && request.resource.data.schema is int
+        && request.resource.data.checksum is string && request.resource.data.checksum.size() == 64
+        && request.resource.data.payload is string && request.resource.data.payload.size() < 500000
+        && request.resource.data.savedAt == request.time;
+
+      function holdsPlace(key, uid) {
+        let given = get(/databases/$(database)/documents/demo-keys/$(key)).data;
+        return given.status == 'used' && uid in given.devices;
+      }
+    }
