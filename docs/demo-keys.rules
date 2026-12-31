@@ -14,18 +14,30 @@
     }
 
     // ---- Comfinette cloud saves ----
-    // One save per demo key. Whoever knows the key may read it, as with the key itself; only the devices that hold a place of a key that still works may write it. Nobody lists or deletes.
+    // Each store of a demo key has its own save, named by its profile id. Whoever knows the key may read them, as with the key itself; only the devices that hold a place of a key that still works
+    // may write or delete them. The keys themselves cannot be listed.
     match /demo-saves/{key} {
+      // The one save per key from before 2027-01-01, for a game that is still open.
       allow get: if request.auth != null;
       allow list, delete: if false;
-      allow create, update: if request.auth != null
-        && holdsPlace(key, request.auth.uid)
-        && request.resource.data.keys().hasOnly(['device', 'schema', 'checksum', 'payload', 'savedAt'])
-        && request.resource.data.device == request.auth.uid
-        && request.resource.data.schema is int
-        && request.resource.data.checksum is string && request.resource.data.checksum.size() == 64
-        && request.resource.data.payload is string && request.resource.data.payload.size() < 500000
-        && request.resource.data.savedAt == request.time;
+      allow create, update: if mayWrite(key);
+
+      match /stores/{store} {
+        allow get, list: if request.auth != null;
+        allow create, update: if store.matches('^[0-9a-f]{32}$') && mayWrite(key);
+        allow delete: if request.auth != null && holdsPlace(key, request.auth.uid);
+      }
+
+      function mayWrite(key) {
+        return request.auth != null
+          && holdsPlace(key, request.auth.uid)
+          && request.resource.data.keys().hasOnly(['device', 'schema', 'checksum', 'payload', 'savedAt'])
+          && request.resource.data.device == request.auth.uid
+          && request.resource.data.schema is int
+          && request.resource.data.checksum is string && request.resource.data.checksum.size() == 64
+          && request.resource.data.payload is string && request.resource.data.payload.size() < 500000
+          && request.resource.data.savedAt == request.time;
+      }
 
       function holdsPlace(key, uid) {
         let given = get(/databases/$(database)/documents/demo-keys/$(key)).data;
