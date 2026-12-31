@@ -9,10 +9,12 @@ const USAGE = `node scripts/demo-keys.mjs generate 50
 node scripts/demo-keys.mjs give "Andi" "Budi"
 node scripts/demo-keys.mjs list
 node scripts/demo-keys.mjs block COMFIXXXXXXXX
-node scripts/demo-keys.mjs reset COMFIXXXXXXXX   (frees its two devices)`
+node scripts/demo-keys.mjs reset COMFIXXXXXXXX   (frees its two devices)
+node scripts/demo-keys.mjs full COMFIXXXXXXXX    (opens the full version)
+node scripts/demo-keys.mjs demo COMFIXXXXXXXX    (back to the demo)`
 
 const [command, ...args] = process.argv.slice(2)
-if (!['generate', 'give', 'list', 'block', 'reset'].includes(command) || (command !== 'list' && args.length === 0)) {
+if (!['generate', 'give', 'list', 'block', 'reset', 'full', 'demo'].includes(command) || (command !== 'list' && args.length === 0)) {
   console.error(USAGE)
   process.exit(1)
 }
@@ -26,6 +28,7 @@ if (command === 'give') await give(args)
 if (command === 'list') show(await all())
 if (command === 'block') await change(args[0], { status: text('blocked') })
 if (command === 'reset') await change(args[0], { status: text('given'), devices: { arrayValue: {} } })
+if (command === 'full' || command === 'demo') await change(args[0], { edition: text(command) })
 
 async function generate(count) {
   if (!Number.isInteger(count) || count < 1 || count > 500) throw new Error('How many? 1 to 500')
@@ -53,13 +56,13 @@ async function give(names) {
 
 async function change(id, fields) {
   await commit([{ update: { name: `${database}/demo-keys/${id}`, fields }, updateMask: { fieldPaths: Object.keys(fields) }, currentDocument: { exists: true } }])
-  console.log(`${id}: ${fields.status.stringValue}`)
+  console.log(`${id}: ${(fields.status ?? fields.edition).stringValue}`)
 }
 
 function show(keys) {
   const count = status => keys.filter(key => key.status === status).length
   console.log(`${keys.length} keys: ${count('available')} available, ${count('given')} given, ${count('used')} used, ${count('blocked')} blocked`)
-  for (const key of keys.filter(key => key.status !== 'available')) console.log(`${key.id}  ${key.status}  ${key.devices}/2 devices  ${key.name}  ${key.usedAt}`)
+  for (const key of keys.filter(key => key.status !== 'available')) console.log(`${key.id}  ${key.status}  ${key.edition}  ${key.devices}/2 devices  ${key.name}  ${key.usedAt}`)
 }
 
 async function all() {
@@ -68,7 +71,7 @@ async function all() {
   do {
     const answer = await call(`https://firestore.googleapis.com/v1/${database}/demo-keys?pageSize=300&pageToken=${page}`)
     for (const { name, updateTime, fields } of answer.documents ?? []) {
-      keys.push({ path: name, id: name.split('/').pop(), updateTime, status: fields.status.stringValue, name: fields.name?.stringValue ?? '',
+      keys.push({ path: name, id: name.split('/').pop(), updateTime, status: fields.status.stringValue, name: fields.name?.stringValue ?? '', edition: fields.edition?.stringValue ?? 'demo',
         devices: fields.devices?.arrayValue.values?.length ?? 0, usedAt: fields.usedAt?.timestampValue ?? '' })
     }
     page = answer.nextPageToken ?? ''
