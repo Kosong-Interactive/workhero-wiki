@@ -30,7 +30,12 @@ node scripts/demo-keys.mjs give "Andi" "Budi"
 node scripts/demo-keys.mjs list
 node scripts/demo-keys.mjs block COMFIXXXXXXXX
 node scripts/demo-keys.mjs reset COMFIXXXXXXXX
+node scripts/demo-keys.mjs full COMFIXXXXXXXX
+node scripts/demo-keys.mjs demo COMFIXXXXXXXX
 ```
+
+`full` opens the full version early for that person, in the same build and with the same save; `demo` puts the locks back. It is the key's `edition`, which a player cannot change. The game
+reads it at the next start.
 
 `docs/demo-keys.rules` is the block for this collection in the project's Firestore rules, which also hold the old game's rules: add it above the last `match`, never replace the rest.
 
